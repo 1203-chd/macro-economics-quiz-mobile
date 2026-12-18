@@ -1,0 +1,2107 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="color-scheme" content="light dark">
+  <meta name="theme-color" content="#f4f7f5">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="default">
+  <meta name="format-detection" content="telephone=no">
+  <title>宏观经济学刷题室</title>
+  <style>
+    :root {
+      --bg: #f4f7f5;
+      --surface: #ffffff;
+      --surface-2: #f7faf8;
+      --surface-3: #edf3ef;
+      --ink: #17251f;
+      --muted: #65766e;
+      --line: #dce6e0;
+      --brand: #177b5b;
+      --brand-strong: #0f6549;
+      --brand-soft: #e1f4ec;
+      --blue: #3266d6;
+      --blue-soft: #eaf0ff;
+      --green: #16805d;
+      --green-soft: #e4f6ed;
+      --green-line: #7dcaaa;
+      --red: #c8424b;
+      --red-soft: #fff0f0;
+      --red-line: #e7a0a5;
+      --amber: #a7660b;
+      --amber-soft: #fff3d9;
+      --shadow: 0 16px 42px rgba(26, 54, 42, 0.08);
+      --shadow-sm: 0 5px 18px rgba(26, 54, 42, 0.06);
+      --radius: 22px;
+      --radius-sm: 14px;
+    }
+
+    html[data-theme="dark"] {
+      --bg: #101815;
+      --surface: #17231e;
+      --surface-2: #1b2a24;
+      --surface-3: #23362e;
+      --ink: #edf6f1;
+      --muted: #98ada3;
+      --line: #2d4339;
+      --brand: #4bc495;
+      --brand-strong: #70dab1;
+      --brand-soft: #173c30;
+      --blue: #84a8ff;
+      --blue-soft: #1f3159;
+      --green: #64d2a4;
+      --green-soft: #173a2e;
+      --green-line: #358a6b;
+      --red: #ff8e96;
+      --red-soft: #3e2428;
+      --red-line: #914750;
+      --amber: #f0bc66;
+      --amber-soft: #40321a;
+      --shadow: 0 18px 50px rgba(0, 0, 0, 0.24);
+      --shadow-sm: 0 4px 18px rgba(0, 0, 0, 0.18);
+    }
+
+    @media (prefers-color-scheme: dark) {
+      html:not([data-theme]) {
+        --bg: #101815;
+        --surface: #17231e;
+        --surface-2: #1b2a24;
+        --surface-3: #23362e;
+        --ink: #edf6f1;
+        --muted: #98ada3;
+        --line: #2d4339;
+        --brand: #4bc495;
+        --brand-strong: #70dab1;
+        --brand-soft: #173c30;
+        --blue: #84a8ff;
+        --blue-soft: #1f3159;
+        --green: #64d2a4;
+        --green-soft: #173a2e;
+        --green-line: #358a6b;
+        --red: #ff8e96;
+        --red-soft: #3e2428;
+        --red-line: #914750;
+        --amber: #f0bc66;
+        --amber-soft: #40321a;
+        --shadow: 0 18px 50px rgba(0, 0, 0, 0.24);
+        --shadow-sm: 0 4px 18px rgba(0, 0, 0, 0.18);
+      }
+    }
+
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    body {
+      margin: 0;
+      background:
+        radial-gradient(circle at 9% 0%, color-mix(in srgb, var(--brand-soft) 74%, transparent) 0, transparent 31rem),
+        var(--bg);
+      color: var(--ink);
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", "PingFang SC", "Microsoft YaHei", sans-serif;
+      line-height: 1.65;
+      min-height: 100vh;
+      transition: background-color .22s ease, color .22s ease;
+    }
+    button, select { font: inherit; }
+    button { color: inherit; }
+    button:focus-visible, select:focus-visible {
+      outline: 3px solid color-mix(in srgb, var(--blue) 45%, transparent);
+      outline-offset: 2px;
+    }
+    [hidden] { display: none !important; }
+
+    .app { width: min(1440px, 100%); margin: 0 auto; padding: 22px 26px 34px; }
+    .topbar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 20px;
+      margin-bottom: 20px;
+      padding: 3px 2px;
+    }
+    .brand { display: flex; align-items: center; gap: 14px; min-width: 0; }
+    .brand-mark {
+      width: 50px; height: 50px; flex: 0 0 auto;
+      display: grid; place-items: center;
+      border-radius: 16px;
+      color: #fff;
+      background: linear-gradient(145deg, var(--brand), var(--brand-strong));
+      box-shadow: 0 9px 22px color-mix(in srgb, var(--brand) 28%, transparent);
+      font-family: Georgia, "Songti SC", serif;
+      font-weight: 800; font-size: 24px;
+    }
+    .brand h1 { margin: 0; font-size: clamp(20px, 2vw, 27px); letter-spacing: -.02em; line-height: 1.25; }
+    .brand h1 span { color: var(--brand); }
+    .brand p { margin: 3px 0 0; color: var(--muted); font-size: 13px; }
+    .top-actions { display: flex; align-items: center; gap: 9px; flex: 0 0 auto; }
+
+    .btn {
+      border: 1px solid var(--line);
+      background: var(--surface);
+      color: var(--ink);
+      border-radius: 12px;
+      padding: 10px 15px;
+      display: inline-flex; align-items: center; justify-content: center; gap: 7px;
+      cursor: pointer;
+      font-weight: 650;
+      line-height: 1.2;
+      transition: transform .15s ease, border-color .15s ease, background .15s ease, opacity .15s ease;
+    }
+    .btn:hover:not(:disabled) { transform: translateY(-1px); border-color: color-mix(in srgb, var(--brand) 46%, var(--line)); }
+    .btn:active:not(:disabled) { transform: translateY(0); }
+    .btn:disabled { cursor: not-allowed; opacity: .46; }
+    .btn.primary { background: var(--brand); border-color: var(--brand); color: #fff; }
+    html[data-theme="dark"] .btn.primary { color: #0e251c; }
+    .btn.primary:hover:not(:disabled) { background: var(--brand-strong); border-color: var(--brand-strong); }
+    .btn.soft { background: var(--surface-3); border-color: transparent; }
+    .btn.danger { color: var(--red); }
+    .btn.danger-solid { color: #fff; background: var(--red); border-color: var(--red); }
+    .btn.small { padding: 7px 11px; border-radius: 10px; font-size: 13px; }
+    .btn.icon-only { width: 42px; padding-inline: 0; }
+
+    .layout { display: grid; grid-template-columns: 286px minmax(0, 1fr); gap: 22px; align-items: start; }
+    .sidebar { display: grid; gap: 14px; position: sticky; top: 16px; }
+    .side-card {
+      background: color-mix(in srgb, var(--surface) 94%, transparent);
+      border: 1px solid var(--line);
+      border-radius: var(--radius);
+      box-shadow: var(--shadow-sm);
+      padding: 17px;
+      backdrop-filter: blur(12px);
+    }
+    .side-title { margin: 0 0 11px; font-size: 12px; color: var(--muted); font-weight: 750; letter-spacing: .09em; text-transform: uppercase; }
+    .nav-list { display: grid; gap: 6px; }
+    .nav-item {
+      width: 100%; border: 0; background: transparent; cursor: pointer;
+      display: flex; align-items: center; gap: 10px;
+      text-align: left; padding: 10px 11px; border-radius: 13px;
+      font-weight: 650; color: var(--muted);
+      transition: background .15s ease, color .15s ease;
+    }
+    .nav-item:hover { color: var(--ink); background: var(--surface-2); }
+    .nav-item.active { color: var(--brand-strong); background: var(--brand-soft); }
+    .nav-icon { width: 22px; text-align: center; font-size: 17px; }
+    .nav-text { flex: 1; }
+    .nav-count {
+      min-width: 27px; padding: 1px 7px; border-radius: 999px;
+      background: color-mix(in srgb, var(--ink) 7%, transparent);
+      text-align: center; font-size: 12px; font-variant-numeric: tabular-nums;
+    }
+    .nav-item.active .nav-count { background: color-mix(in srgb, var(--brand) 16%, transparent); }
+
+    .side-progress-head { display: flex; justify-content: space-between; align-items: baseline; gap: 10px; margin-bottom: 8px; }
+    .side-progress-head strong { font-size: 14px; }
+    .side-progress-head span { color: var(--muted); font-size: 12px; }
+    .progress-track { height: 8px; border-radius: 99px; overflow: hidden; background: var(--surface-3); }
+    .progress-track > span { display: block; height: 100%; border-radius: inherit; background: linear-gradient(90deg, var(--brand), #5cc39c); transition: width .25s ease; }
+    .side-numbers { display: grid; grid-template-columns: repeat(3, 1fr); gap: 7px; margin-top: 13px; }
+    .side-number { border-radius: 11px; padding: 8px 5px; text-align: center; background: var(--surface-2); }
+    .side-number strong { display: block; font-size: 16px; line-height: 1.25; font-variant-numeric: tabular-nums; }
+    .side-number span { display: block; margin-top: 2px; color: var(--muted); font-size: 11px; }
+    .palette-head { display: flex; align-items: center; justify-content: space-between; gap: 8px; }
+    .palette-head .side-title { margin-bottom: 0; }
+    #paletteToggle { display: none; }
+    .palette-body { margin-top: 12px; }
+    .legend { display: flex; flex-wrap: wrap; gap: 9px; color: var(--muted); font-size: 11px; margin-bottom: 10px; }
+    .legend span { display: inline-flex; align-items: center; gap: 4px; }
+    .dot { width: 8px; height: 8px; border-radius: 3px; background: var(--surface-3); }
+    .dot.correct { background: var(--green); }
+    .dot.wrong { background: var(--red); }
+    .palette-grid {
+      display: grid; grid-template-columns: repeat(5, 1fr); gap: 6px;
+      max-height: 318px; overflow: auto; padding: 2px 3px 3px 2px;
+      scrollbar-width: thin;
+    }
+    .palette-btn {
+      min-height: 34px; border: 1px solid var(--line); border-radius: 9px;
+      background: var(--surface); color: var(--muted); cursor: pointer;
+      font-size: 12px; font-weight: 700; font-variant-numeric: tabular-nums;
+    }
+    .palette-btn:hover { border-color: var(--brand); color: var(--brand); }
+    .palette-btn.correct { color: var(--green); border-color: var(--green-line); background: var(--green-soft); }
+    .palette-btn.wrong { color: var(--red); border-color: var(--red-line); background: var(--red-soft); }
+    .palette-btn.current { box-shadow: 0 0 0 2px var(--surface), 0 0 0 4px var(--brand); border-color: var(--brand); color: var(--brand-strong); }
+
+    .main { min-width: 0; }
+    .storage-notice {
+      margin-bottom: 13px; padding: 10px 14px; border-radius: 13px;
+      background: var(--amber-soft); color: var(--amber); font-size: 13px; border: 1px solid color-mix(in srgb, var(--amber) 24%, transparent);
+    }
+    .panel {
+      background: color-mix(in srgb, var(--surface) 96%, transparent);
+      border: 1px solid var(--line);
+      border-radius: var(--radius);
+      box-shadow: var(--shadow);
+      overflow: hidden;
+    }
+    .question-view { display: grid; gap: 14px; }
+    .question-topline { display: flex; align-items: center; justify-content: space-between; gap: 12px; padding: 1px 3px; }
+    .badges { display: flex; flex-wrap: wrap; gap: 7px; }
+    .badge {
+      display: inline-flex; align-items: center; gap: 5px;
+      padding: 4px 10px; border-radius: 999px;
+      background: var(--brand-soft); color: var(--brand-strong);
+      font-size: 12px; font-weight: 750;
+    }
+    .badge.neutral { background: var(--surface-3); color: var(--muted); }
+    .badge.wrong { background: var(--red-soft); color: var(--red); }
+    .question-progress { padding: 0 3px 2px; }
+    .question-progress-row { display: flex; justify-content: space-between; gap: 10px; color: var(--muted); font-size: 12px; margin-bottom: 7px; }
+    .question-progress-row strong { color: var(--ink); font-size: 13px; }
+
+    .question-card { padding: clamp(22px, 4vw, 42px); }
+    .q-eyebrow { display: flex; align-items: center; gap: 9px; color: var(--brand); font-size: 13px; font-weight: 800; letter-spacing: .04em; margin-bottom: 9px; }
+    .q-eyebrow::before { content: ""; width: 22px; height: 2px; border-radius: 2px; background: var(--brand); }
+    .q-stem { margin: 0 0 25px; font-family: Georgia, "Songti SC", "STSong", serif; font-size: clamp(19px, 2vw, 24px); line-height: 1.72; font-weight: 700; letter-spacing: .005em; }
+    .material-card {
+      margin: 0 0 25px; padding: 17px; border-radius: 16px;
+      background: var(--surface-2); border: 1px solid var(--line);
+    }
+    .material-kicker { color: var(--brand); font-weight: 800; font-size: 12px; letter-spacing: .12em; margin-bottom: 9px; }
+    .material-table-wrap { overflow-x: auto; }
+    .material-table { width: 100%; border-collapse: collapse; font-size: 14px; min-width: 360px; }
+    .material-table th, .material-table td { padding: 9px 14px; border: 1px solid var(--line); text-align: center; }
+    .material-table th { background: var(--surface-3); font-weight: 750; }
+    .material-text { margin: 0; white-space: pre-line; }
+
+    .options { display: grid; gap: 11px; }
+    .option {
+      width: 100%; min-height: 58px;
+      border: 1.5px solid var(--line); border-radius: 15px;
+      background: var(--surface); cursor: pointer;
+      padding: 11px 14px 11px 12px;
+      display: flex; align-items: center; gap: 13px;
+      text-align: left; line-height: 1.55;
+      transition: border-color .14s ease, background .14s ease, transform .14s ease;
+    }
+    .option:hover:not(:disabled) { border-color: color-mix(in srgb, var(--brand) 55%, var(--line)); background: var(--surface-2); transform: translateX(2px); }
+    .option:disabled { cursor: default; opacity: 1; }
+    .option-key {
+      width: 35px; height: 35px; flex: 0 0 auto;
+      border-radius: 11px; display: grid; place-items: center;
+      background: var(--surface-3); color: var(--muted); font-weight: 800;
+    }
+    .option-text { flex: 1; min-width: 0; white-space: pre-line; }
+    .option-state { flex: 0 0 auto; width: 25px; height: 25px; display: grid; place-items: center; border-radius: 50%; font-size: 15px; font-weight: 850; }
+    .option.pending { border-color: var(--blue); background: var(--blue-soft); }
+    .option.pending .option-key { background: var(--blue); color: #fff; }
+    .option.pending .option-state { color: var(--blue); }
+    .option.correct { border-color: var(--green-line); background: var(--green-soft); }
+    .option.correct .option-key, .option.correct .option-state { background: var(--green); color: #fff; }
+    .option.wrong { border-color: var(--red-line); background: var(--red-soft); }
+    .option.wrong .option-key, .option.wrong .option-state { background: var(--red); color: #fff; }
+
+    .mode-hint { margin: 15px 2px 0; color: var(--muted); font-size: 12px; }
+    .multi-submit {
+      margin-top: 17px; padding: 13px 15px; border-radius: 14px;
+      display: flex; align-items: center; justify-content: space-between; gap: 12px;
+      background: var(--surface-2); border: 1px dashed var(--line);
+    }
+    .multi-submit span { color: var(--muted); font-size: 13px; }
+    .feedback {
+      margin-top: 22px; padding: 18px; border-radius: 16px;
+      display: grid; grid-template-columns: auto minmax(0, 1fr); gap: 13px;
+      border: 1px solid var(--green-line); background: var(--green-soft);
+    }
+    .feedback.wrong { border-color: var(--red-line); background: var(--red-soft); }
+    .feedback-icon { width: 34px; height: 34px; display: grid; place-items: center; border-radius: 50%; color: #fff; background: var(--green); font-weight: 900; }
+    .feedback.wrong .feedback-icon { background: var(--red); }
+    .feedback h3 { margin: 1px 0 6px; font-size: 17px; color: var(--green); }
+    .feedback.wrong h3 { color: var(--red); }
+    .answer-line { display: flex; flex-wrap: wrap; gap: 7px 17px; font-size: 14px; }
+    .answer-line b { font-weight: 760; }
+    .answer-pill { display: inline-block; padding: 1px 8px; border-radius: 7px; background: color-mix(in srgb, var(--surface) 70%, transparent); font-weight: 800; }
+    .explanation { margin: 11px 0 0; padding-top: 11px; border-top: 1px solid color-mix(in srgb, currentColor 15%, transparent); font-size: 14px; white-space: pre-line; }
+    .no-explanation { margin: 10px 0 0; color: var(--muted); font-size: 12px; }
+
+    .question-actions { display: flex; justify-content: space-between; gap: 12px; }
+    .question-actions .btn { min-width: 118px; }
+    .finish-box {
+      margin-top: 1px; padding: 14px 16px; border-radius: 15px;
+      display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 10px;
+      background: var(--brand-soft); color: var(--brand-strong); font-size: 14px;
+    }
+    .finish-actions { display: flex; gap: 7px; }
+
+    .content-head { padding: 27px 30px 20px; display: flex; align-items: flex-end; justify-content: space-between; gap: 16px; border-bottom: 1px solid var(--line); }
+    .content-head h2 { margin: 0; font-size: 24px; letter-spacing: -.02em; }
+    .content-head p { margin: 4px 0 0; color: var(--muted); font-size: 13px; }
+    .content-tools { display: flex; align-items: center; flex-wrap: wrap; gap: 9px; }
+    .select {
+      border: 1px solid var(--line); border-radius: 11px; background: var(--surface);
+      padding: 8px 30px 8px 11px; color: var(--ink); font-size: 13px;
+    }
+    .content-body { padding: 22px 30px 30px; }
+
+    .wrong-list { display: grid; gap: 11px; }
+    .wrong-row { padding: 16px; border: 1px solid var(--line); border-radius: 16px; background: var(--surface); display: grid; grid-template-columns: auto minmax(0, 1fr) auto; gap: 13px; align-items: center; }
+    .wrong-index { width: 42px; height: 42px; display: grid; place-items: center; border-radius: 13px; background: var(--red-soft); color: var(--red); font-weight: 800; }
+    .wrong-main { min-width: 0; }
+    .wrong-stem { margin: 0 0 5px; font-weight: 700; display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; }
+    .wrong-meta { display: flex; flex-wrap: wrap; align-items: center; gap: 6px 11px; color: var(--muted); font-size: 12px; }
+    .wrong-count { color: var(--red); font-weight: 800; }
+    .wrong-ok { color: var(--green); font-weight: 750; }
+    .wrong-actions { display: flex; gap: 7px; }
+    .empty-state { text-align: center; padding: 60px 20px; }
+    .empty-icon { width: 66px; height: 66px; display: grid; place-items: center; margin: 0 auto 15px; border-radius: 22px; background: var(--brand-soft); color: var(--brand); font-size: 29px; }
+    .empty-state h3 { margin: 0 0 6px; font-size: 20px; }
+    .empty-state p { margin: 0 auto 18px; color: var(--muted); max-width: 450px; font-size: 14px; }
+
+    .stats-cards { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 11px; margin-bottom: 23px; }
+    .stat-card { padding: 16px; border-radius: 16px; background: var(--surface-2); border: 1px solid var(--line); min-width: 0; }
+    .stat-card.accent { background: var(--brand-soft); border-color: color-mix(in srgb, var(--brand) 24%, var(--line)); }
+    .stat-card.warn { background: var(--red-soft); border-color: color-mix(in srgb, var(--red) 20%, var(--line)); }
+    .stat-label { color: var(--muted); font-size: 12px; font-weight: 650; }
+    .stat-value { display: block; margin: 5px 0 1px; font-size: 27px; line-height: 1.2; letter-spacing: -.03em; font-variant-numeric: tabular-nums; }
+    .stat-card.warn .stat-value { color: var(--red); }
+    .stat-note { color: var(--muted); font-size: 11px; }
+    .section-row { display: flex; align-items: center; justify-content: space-between; gap: 12px; margin: 0 0 11px; }
+    .section-row h3 { margin: 0; font-size: 17px; }
+    .section-row p { margin: 2px 0 0; color: var(--muted); font-size: 12px; }
+    .table-wrap { border: 1px solid var(--line); border-radius: 16px; overflow: auto; max-height: 570px; }
+    .stats-table { width: 100%; border-collapse: collapse; font-size: 13px; min-width: 690px; }
+    .stats-table th { position: sticky; top: 0; z-index: 1; text-align: left; padding: 11px 13px; color: var(--muted); background: var(--surface-2); border-bottom: 1px solid var(--line); font-size: 12px; }
+    .stats-table td { padding: 11px 13px; border-bottom: 1px solid var(--line); vertical-align: middle; }
+    .stats-table tr:last-child td { border-bottom: 0; }
+    .stats-table tbody tr:hover { background: var(--surface-2); }
+    .stats-table .num { font-variant-numeric: tabular-nums; white-space: nowrap; }
+    .stats-table .bad-count { color: var(--red); font-weight: 800; }
+    .stats-table .zero { color: var(--muted); }
+    .stem-cell { max-width: 440px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+
+    .toast {
+      position: fixed; left: 50%; bottom: 25px; z-index: 20;
+      transform: translate(-50%, 20px); opacity: 0; pointer-events: none;
+      max-width: min(90vw, 520px); padding: 10px 16px; border-radius: 999px;
+      color: #fff; background: #17251f; box-shadow: 0 10px 32px rgba(0,0,0,.24);
+      font-size: 13px; font-weight: 650; text-align: center;
+      transition: opacity .2s ease, transform .2s ease;
+    }
+    .toast.show { opacity: 1; transform: translate(-50%, 0); }
+    html[data-theme="dark"] .toast { color: #17231e; background: #eaf3ef; }
+
+    dialog {
+      width: min(92vw, 470px); border: 1px solid var(--line); border-radius: 22px;
+      padding: 0; color: var(--ink); background: var(--surface); box-shadow: 0 30px 80px rgba(0,0,0,.28);
+    }
+    dialog::backdrop { background: rgba(10, 20, 16, .58); backdrop-filter: blur(4px); }
+    .dialog-body { padding: 25px; }
+    .dialog-icon { width: 48px; height: 48px; display: grid; place-items: center; border-radius: 15px; background: var(--red-soft); color: var(--red); font-size: 23px; margin-bottom: 13px; }
+    .dialog-body h2 { margin: 0 0 8px; font-size: 21px; }
+    .dialog-body p { margin: 0 0 13px; color: var(--muted); font-size: 14px; }
+    .dialog-body ul { margin: 0 0 17px; padding-left: 20px; color: var(--muted); font-size: 14px; }
+    .danger-box { padding: 12px 14px; border-radius: 13px; background: var(--red-soft); color: var(--red); font-size: 13px; font-weight: 700; margin-bottom: 17px; }
+    .dialog-actions { display: flex; justify-content: flex-end; gap: 9px; }
+    .palette-backdrop { display: none; }
+
+    @media (max-width: 1040px) {
+      .stats-cards { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+      .wrong-row { grid-template-columns: auto minmax(0, 1fr); }
+      .wrong-actions { grid-column: 2; }
+    }
+
+    @media (max-width: 860px) {
+      .app { padding: 12px 12px calc(88px + env(safe-area-inset-bottom)); }
+      .topbar { align-items: center; margin-bottom: 10px; }
+      .brand-mark { width: 44px; height: 44px; border-radius: 14px; font-size: 21px; }
+      .brand p { max-width: 210px; }
+      .top-actions .action-label { display: none; }
+      .top-actions .btn { width: 42px; padding-inline: 0; }
+      .layout { grid-template-columns: 1fr; gap: 0; }
+      .sidebar { display: block; position: static; }
+
+      /* 手机端把四个主要入口固定在底部，给题目留出首屏空间。 */
+      .sidebar > .side-card:first-child {
+        position: fixed; left: 0; right: 0; bottom: 0; z-index: 70;
+        padding: 7px 8px calc(7px + env(safe-area-inset-bottom));
+        border-radius: 21px 21px 0 0; border-bottom: 0;
+        background: color-mix(in srgb, var(--surface) 96%, transparent);
+        box-shadow: 0 -10px 34px rgba(18, 42, 32, .13);
+      }
+      .sidebar > .side-card:first-child .side-title { display: none; }
+      .nav-list { grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 3px; }
+      .nav-item {
+        position: relative; min-height: 50px; padding: 4px 2px 3px;
+        flex-direction: column; justify-content: center; gap: 1px;
+        border-radius: 14px; text-align: center; font-size: 11px; line-height: 1.25;
+      }
+      .nav-icon { width: auto; height: 20px; font-size: 18px; line-height: 20px; }
+      .nav-text { flex: none; }
+      .nav-count {
+        position: absolute; top: 2px; left: calc(50% + 8px);
+        min-width: 18px; padding: 0 4px; font-size: 10px; line-height: 16px;
+      }
+      #sequenceCount { display: none; }
+      .sidebar-progress { display: none; }
+
+      /* 题号导航改为底部抽屉，不再把题目挤到屏幕下方。 */
+      .palette-card { display: none; }
+      .palette-card.mobile-open {
+        display: block; position: fixed; z-index: 80;
+        left: 8px; right: 8px; bottom: calc(72px + env(safe-area-inset-bottom));
+        max-height: min(72vh, 560px); padding: 16px; border-radius: 23px;
+        background: var(--surface); box-shadow: 0 24px 70px rgba(8, 24, 17, .32);
+        backdrop-filter: none;
+      }
+      .palette-card.mobile-open .side-title { display: block; margin: 0; color: var(--ink); font-size: 14px; }
+      .palette-card.mobile-open .palette-head { margin-bottom: 2px; }
+      #paletteToggle { display: inline-flex; }
+      .palette-card.mobile-open .palette-body { display: block; }
+      .palette-grid { max-height: min(49vh, 390px); }
+      .palette-backdrop.show {
+        display: block; position: fixed; inset: 0; z-index: 75;
+        background: rgba(8, 18, 14, .5); backdrop-filter: blur(3px);
+      }
+      body.palette-open { overflow: hidden; }
+      .question-card { padding: 24px 18px; }
+      .content-head { padding: 22px 18px 16px; align-items: flex-start; flex-direction: column; }
+      .content-body { padding: 18px; }
+      .stats-cards { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+      .stat-card:last-child { grid-column: span 2; }
+      .wrong-row { padding: 13px; }
+    }
+
+    @media (max-width: 520px) {
+      .app { padding: 10px 10px calc(86px + env(safe-area-inset-bottom)); }
+      .brand p { display: none; }
+      .brand h1 { font-size: 19px; }
+      .brand { gap: 10px; }
+      .brand-mark { width: 42px; height: 42px; }
+      .top-actions { gap: 6px; }
+      .top-actions .btn { width: 40px; height: 40px; padding: 0; }
+      .question-view { gap: 10px; }
+      .question-card { padding: 20px 14px; border-radius: 19px; }
+      .question-topline { padding-inline: 1px; }
+      .badge { padding: 4px 8px; }
+      .q-eyebrow { margin-bottom: 7px; }
+      .q-stem { font-size: 18px; margin-bottom: 18px; line-height: 1.65; }
+      .material-card { margin-bottom: 19px; padding: 12px; border-radius: 14px; }
+      .material-table { min-width: 0; width: 100%; font-size: 13px; }
+      .material-table th, .material-table td { padding: 8px 5px; }
+      .option { padding-left: 9px; gap: 10px; min-height: 54px; }
+      .option-key { width: 32px; height: 32px; }
+      .question-actions {
+        position: sticky; bottom: calc(72px + env(safe-area-inset-bottom)); z-index: 5;
+        margin: 0 -2px; padding: 7px; border-radius: 16px;
+        background: color-mix(in srgb, var(--bg) 88%, transparent);
+        backdrop-filter: blur(12px);
+      }
+      .question-actions .btn { min-width: 0; flex: 1; min-height: 44px; }
+      .multi-submit { align-items: stretch; flex-direction: column; }
+      .multi-submit .btn { min-height: 44px; }
+      .feedback { padding: 14px; }
+      .wrong-row { grid-template-columns: 1fr; }
+      .wrong-index { width: 36px; height: 34px; border-radius: 10px; }
+      .wrong-actions { grid-column: 1; }
+      .wrong-actions .btn { flex: 1; }
+      .section-row { align-items: flex-start; flex-direction: column; }
+      .content-tools { width: 100%; }
+      .content-tools .select { flex: 1; }
+      .dialog-actions .btn { flex: 1; }
+    }
+
+    @media (max-width: 360px) {
+      .topbar { gap: 6px; }
+      .brand { gap: 8px; }
+      .brand-mark { width: 38px; height: 38px; border-radius: 12px; font-size: 19px; }
+      .brand h1 { font-size: 17px; letter-spacing: -.035em; white-space: nowrap; }
+      .top-actions { gap: 5px; }
+      .top-actions .btn { width: 36px; height: 36px; }
+      /* 迷你屏高度有限：操作栏回到文档流，避免遮挡较长题目的底部选项。 */
+      .question-actions { position: static; margin: 0; padding: 0; background: transparent; backdrop-filter: none; }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after { scroll-behavior: auto !important; transition-duration: .01ms !important; }
+    }
+  </style>
+</head>
+<body>
+  <div class="app">
+    <header class="topbar">
+      <div class="brand">
+        <div class="brand-mark" aria-hidden="true">经</div>
+        <div>
+          <h1>宏观经济学<span>刷题室</span></h1>
+          <p id="bankSummary">正在载入本地题库…</p>
+        </div>
+      </div>
+      <div class="top-actions">
+        <button class="btn" id="themeToggle" type="button" title="切换深浅色模式">
+          <span id="themeIcon" aria-hidden="true">☾</span><span class="action-label" id="themeLabel">深色模式</span>
+        </button>
+        <button class="btn danger" id="resetBtn" type="button" title="重置全部进度">
+          <span aria-hidden="true">↺</span><span class="action-label">重置进度</span>
+        </button>
+      </div>
+    </header>
+
+    <div class="layout">
+      <aside class="sidebar" aria-label="学习导航">
+        <section class="side-card">
+          <h2 class="side-title">学习模式</h2>
+          <nav class="nav-list" id="modeNav">
+            <button class="nav-item" type="button" data-nav="practice" data-mode="sequence">
+              <span class="nav-icon" aria-hidden="true">▤</span><span class="nav-text">顺序练习</span><span class="nav-count" id="sequenceCount">—</span>
+            </button>
+            <button class="nav-item" type="button" data-nav="practice" data-mode="wrong">
+              <span class="nav-icon" aria-hidden="true">↻</span><span class="nav-text">只做错题</span><span class="nav-count" id="wrongModeCount">0</span>
+            </button>
+            <button class="nav-item" type="button" data-nav="wrongbook">
+              <span class="nav-icon" aria-hidden="true">▣</span><span class="nav-text">错题本</span><span class="nav-count" id="wrongBookCount">0</span>
+            </button>
+            <button class="nav-item" type="button" data-nav="stats">
+              <span class="nav-icon" aria-hidden="true">⌁</span><span class="nav-text">学习统计</span>
+            </button>
+          </nav>
+        </section>
+
+        <section class="side-card sidebar-progress" aria-label="练习进度">
+          <h2 class="side-title">当前进度</h2>
+          <div class="side-progress-head"><strong id="sideModeName">顺序练习</strong><span id="sideProgressText">0 / 0</span></div>
+          <div class="progress-track" aria-hidden="true"><span id="sideProgressBar" style="width:0%"></span></div>
+          <div class="side-numbers">
+            <div class="side-number"><strong id="sideAnswered">0</strong><span>已答</span></div>
+            <div class="side-number"><strong id="sideCorrect">0</strong><span>答对</span></div>
+            <div class="side-number"><strong id="sideWrong">0</strong><span>答错</span></div>
+          </div>
+        </section>
+
+        <section class="side-card palette-card">
+          <div class="palette-head">
+            <h2 class="side-title">题号导航</h2>
+            <button class="btn small" id="paletteToggle" type="button" aria-expanded="false">展开题号</button>
+          </div>
+          <div class="palette-body" id="paletteBody">
+            <div class="legend" aria-hidden="true">
+              <span><i class="dot"></i>未答</span><span><i class="dot correct"></i>答对</span><span><i class="dot wrong"></i>答错</span>
+            </div>
+            <div class="palette-grid" id="paletteGrid"></div>
+          </div>
+        </section>
+      </aside>
+
+      <main class="main" id="mainContent">
+        <div class="storage-notice" id="storageNotice" hidden>当前浏览器禁止本地文件使用 localStorage，本次记录只能临时保存在页面内。</div>
+        <div id="viewRoot"></div>
+      </main>
+    </div>
+  </div>
+
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+  <div class="palette-backdrop" id="paletteBackdrop" aria-hidden="true"></div>
+  <dialog id="resetDialog" aria-labelledby="resetDialogTitle"></dialog>
+
+  <script>
+    "use strict";
+
+    /*
+     * 题库内嵌区：由原始《选择题.docx》逐段提取后写入 RAW_BANK。
+     * 替换题库时，只需保持“题干、选项、参考答案”的常见排列，或按需调整下方正则。
+     * @@资料块开始 / @@资料文本结束 / @@资料块结束 是应用专用的资料块标记，
+     * 用来把前 1～3 题共用的表格只保存一次，并随同这几道题显示。
+     */
+    const RAW_BANK = String.raw`@@资料块开始
+年 | 书的单价 | 计算器的单价
+2009 | $24 | $8
+2010 | $30 | $12
+2011 | $32 | $15
+@@资料文本结束
+1. 上表显示某国关于物价的相关资料；那一篮子商品只包括5本书和10台计算器。根据上表，该国2009年的那一篮子商品的成本为（  ）。
+A. $32
+B. $200
+C. $280
+D. $480
+2. 根据上表，如果基期年为2010年，则（  ）。
+A. 2009年的CPI为74.1，2010年的CPI为100，2011年的CPI为114.8。
+B. 2009年的CPI为74.1，2010年的CPI为270，2011年的CPI为310。
+C. 2009年的CPI为200，2010年的CPI为100，2011年的CPI为114.8。
+D. 2009年的CPI为200，2010年的CPI为270，2011年的CPI为310。
+3. 根据上表，（  ）。
+A. 2010年的物价膨胀率为22.6％，2011年的为12.9％。
+B. 2010年的物价膨胀率为25.9％，2011年的为14.8％。
+C. 2010年的物价膨胀率为35％，2011年的为14.8％。
+D. 2010年的物价膨胀率为35％，2011年的为20％。
+@@资料块结束
+4. 下列哪一项应计入当年GDP？（  ）。
+A. 购买一辆旧车
+B. 农民自己生产用于消费的粮食
+C. 蛋糕厂购入的5吨面粉
+D. 银行从企业获得的贷款利息
+5. 假设一国只生产X与Y两种最终财。如果X的产出增长率为10％，且Y的产出增长率也是10％，则（  ）
+A. 该国的名义GDP成长10％。
+B. 该国的实际GDP成长10％。
+C. 该国的GDP平减指数上升10％。
+D. 该国的GDP平减指数不变。
+6. 通货膨胀率的计算公式为（  ）。
+A. 第二年的通货膨胀率＝（第二年的CPI－第一年的CPI）/第二年的CPI×100。
+B. 第二年的通货膨胀率＝（第二年的CPI－第一年的CPI）/第一年的CPI×100。
+C. 第二年的通货膨胀率＝（第二年的CPI－第一年的CPI）/第二年的CPI。
+D. 第二年的通货膨胀率＝（第二年的CPI－第一年的CPI）/第一年的CPI。
+7. 表示一国在一定时期内生产的所有最终产品和劳务的市场价值的总量指标是（  ）。
+A. 国民生产总值
+B. 国内生产总值
+C. 名义国民生产总值
+D. 实际国民生产总值
+8. 根据国民收入核算的原则，家庭用于教育的人力资本投资（  ）。
+A. 属于消费支出
+B. 属于政府支出
+C. 属于投资支出
+D. 不计入国民生产总值
+9. 如果某人刚进入劳动力队伍尚未找到工作，这是属于（  ）。
+A. 摩擦性失业
+B. 结构性失业
+C. 周期性失业
+D. 自愿性失业
+10. 与需求不足有关的失业是（  ）。
+A. 自然失业
+B. 结构性失业
+C. 摩擦性失业
+D. 周期性失业
+11. 经常项目是（  ）。
+A. 由净利息收入、净转移支付和外汇储备构成
+B. 商品和服务贸易在一国经常项目中比重较大
+C. 包括广义的投资
+D. 记录一国官方储备的增减情况
+12. 充分就业具有以下哪种特征？（  ）。
+A. 社会中不存在失业人口
+B. 允许存在由于总需求不足而引起的短期失业
+C. 允许存在周期性失业
+D. 允许存在摩擦性失业
+13. 因为消费者可以用较便宜的商品替代那些价格上涨的商品，所以（  ）。
+A. CPI会高估通货膨胀。
+B. CPI会低估通货膨胀。
+C. GDP平减指数会高估通货膨胀。
+D. GDP平减指数会低估通货膨胀。
+14. 某国的人口为100人，其中40人有正职工作，20人从事兼职工作，10人正在找工作，10人为怯志劳工，10人为全职学生，10人退休。该国的失业人口为（  ）。
+A. 10人。
+B. 20人。
+C. 30人。
+D. 40人。
+15. 承上题。该国的劳动力人口为（  ）。
+A. 50人。
+B. 60人。
+C. 70人。
+D. 80人。
+16. 就一个开放经济体系而言，（  ）。
+A. S＞I。
+B. S＝I。
+C. S＜I。
+D. 以上都有可能。
+17. 下面哪一种说法表达了乘数原理（  ）。
+A. 消费支出随着投资支出增长率的变化而变化。
+B. 国民收入随着投资支出的变化而变化。
+C. 投资支出随着国民收入增量的变化而变化。
+D. 政府支出随着消费支出增量的变化而变化。
+18. 投资决定的条件是（  ）。
+A. MEC＞r
+B. MEC＜r
+C. MEC＝r
+D. 不确定
+19. 一个家庭，当其收入为零时，消费支出为2000元，而当其收入为6000时，其消费支出为6000元，在图形上，消费和收入之间成一条直线，则边际消费倾向是（  ）。
+A. 2/3
+B. 3/4
+C. 4/5
+D. 1
+20. 政府的财政收入政策通过哪一个因素对国民收入产生影响?（  ）
+A. 政府转移支付。
+B. 政府购买。
+C. 出口。
+D. 消费支出。
+21. 在两部门经济中，总支出等于（  ）。
+A. C+I
+B. C+S
+C. I＋G
+D. I＋S
+22. 三部门经济的消费函数为c=150+0.8（y-t），且政府税收t与自发性投资支出i同时增加50亿元，则均衡收入水平将（  ）。
+A. 增加100亿元。
+B. 减少50亿元。
+C. 增加50亿元。
+D. 保持不变。
+23. 下列等式成立的是（  ）。
+A. APC+MPC=1
+B. MPC+APS=1
+C. MPC+APS=1
+D. MPC+MPS=1
+24. 消费函数的斜率取决于（  ）。
+A. 边际消费倾向。
+B. 与可支配收入无关的消费总量。
+C. 平均消费倾向。
+D. 由于收入变化而引起的投资的总量。
+25. 以下四种情况中，投资乘数最大的是（  ）。
+A. 边际消费倾向为0.6。
+B. 边际消费倾向为0.4。
+C. 边际储蓄倾向为0.3。
+D. 边际储蓄倾向为0.1。
+26. 当消费函数为c=a+by，a＞0，0＜b＜1，这表明，平均消费倾向（  ）。
+A. 大于边际消费倾向。
+B. 小于边际消费倾向。
+C. 等于边际消费倾向。
+D. 以上三种情况都可能。
+27. 在一个由家庭、企业、政府和外贸部门构成的四部门经济中，GDP是（  ）的总和。
+A. 消费、总投资、政府购买和净出口。
+B. 消费、净投资、政府购买和净出口。
+C. 消费、总投资、政府购买和总出口。
+D. 工资、地租、利息、利润和折旧。
+28. 政府购买支出乘数kg、政府转移支付乘数ktr与税收乘数kt之间的大小关系为（  ）。
+A. kg＞ktr＞kt。
+B. kt＞ktr＞kg。
+C. ktr＞kg＞kt。
+D. kg＞kt＞ktr。
+29. 在简单的国民收入决定（AE—NI）模型中，乘数的重要性依赖于（  ）。
+A. 投资函数的斜率。
+B. 消费函数的斜率。
+C. 实际货币供应量。
+D. 实际利率。
+30. 如果边际储蓄倾向为0.3，投资支出增加60亿元，这将导致均衡收入GDP增加（  ）。
+A. 20亿元。
+B. 60亿元。
+C. 180亿元。
+D. 200亿元。
+31. LM曲线上的每一点都表示（  ）。
+A. 投资等于储蓄的收入和利率的组合
+B. 投资等于储蓄的均衡的货币量
+C. 货币需求等于货币供给的收入和利率的组合
+D. 以上说法均不正确。
+32. IS曲线上的每一个点都表示使（  ）。
+A. 投资等于储蓄的收入和利率的组合
+B. 投资等于储蓄的均衡的货币量
+C. 货币需求等于货币供给的均衡货币量
+D. 产品市场和货币市场同时节均衡的收入
+33. 货币市场和产品市场同时均衡出现于（  ）。
+A. 各种收入水平和利率上
+B. 一种收入水平和利率上
+C. 各种收入水平和一定利率水平上
+D. 一种收入水平和各种利率水平上
+34. 如果政府支出增加，以下现象可能会出现的是（  ）。
+A. IS曲线无变化
+B. IS曲线向左平行移动
+C. IS曲线向右平行移动
+D. 以上说法都不对
+35. 在IS曲线不变的情况下，货币量m减少会引起（  ）。
+A. y增加r下降
+B. y增加r上升
+C. y减少r下降
+D. y减少r上升
+36. 在其他条件不变时，货币供应量的增加会使（  ）。
+A. LM曲线向左上方移动
+B. IS曲线向左上方移动
+C. AS曲线向右上方移动
+D. AD曲线向右上方移动
+37. LM曲线水平状的区域被称为（  ）。
+A. 古典区域
+B. 凯恩斯区域
+C. 中间区域
+D. 以上都不是
+38. 以下关于IS曲线，论述正确的是（  ）。
+A. IS曲线表示实际利率与总产出的关系
+B. 利率与总产出呈同方向变化关系
+C. 在IS曲线上方的任意一点，都有i＞s
+D. IS曲线上的任意一点，都实现了产品市场与货币市场同时均衡
+39. IS曲线与LM曲线相交时表示（  ）。
+A. 产品市场处于均衡状态，而货币市场处于非均衡状态
+B. 产品市场处于非均衡状态，而货币市场处于均衡状态
+C. 产品市场与货币市场都处于均衡状态
+D. 产品市场与货币市场都处于非均衡状态
+40. 价格水平上升导致（  ）。
+A. 实际货币供给下降，LM曲线左移
+B. 实际货币供给下降，LM曲线右移
+C. 实际货币供给上升，LM曲线左移
+D. 实际货币供给上升，LM曲线右移
+41. 对利率最敏感的是（  ）。
+A. 货币的交易需求
+B. 货币的谨慎需求
+C. 货币的投机需求
+D. 三种需求反应相同。
+42. 其他条件不变，紧缩性财政政策使IS曲线（  ）。
+A. 向左移动
+B. 向右移动
+C. 不变
+D. 变为垂线
+43. 利率提高时，货币的投机需求将（  ）。
+A. 增加
+B. 不变
+C. 减少
+D. 不确定
+44. IS曲线斜率不变，LM曲线斜率越小，则财政政策作用效果（  ）。
+A. 越大
+B. 越小
+C. 零
+D. 为负
+45. 下列哪种情况中增加货币供给不会影响均衡收入（  ）。
+A. LM陡峭而IS平缓
+B. LM垂直而IS陡峭
+C. LM平缓而IS垂直
+D. LM和IS一样平缓
+46. 哪些因素的变化将导致IS曲线向右上方平行移动（  ）。
+A. 政府支出的增加
+B. 个人所得税的增加
+C. 政府转移支付的减少
+D. 国际收支的平衡
+47. 利率和收入的组合点出现在IS曲线右上方、LM曲线左上方区域，则表示（  ）。
+A. 投资小于储蓄且货币需求小于货币供给
+B. 投资小于储蓄且货币需求大于货币供给
+C. 投资大于储蓄且货币需求小于货币供给
+D. 投资大于储蓄且货币需求大于货币供给
+48. LM曲线表示（  ）。
+A. 产品市场均衡时，收入与利率之间同方向的变动关系
+B. 产品市场均衡时，收入与利率之间反方向的变动关系
+C. 货币市场均衡时，收入与利率之间同方向的变动关系
+D. 货币市场均衡时，收入与利率之间反方向的变动关系
+49. 在LM曲线不变的情况下，IS曲线越平坦，则（  ）。
+A. 财政政策效果明显
+B. 货币政策效果明显
+C. 财政政策与货币政策效果一样明显
+D. 无法确定
+50. 在凯恩斯区域内，（  ）。
+A. 货币政策有效
+B. 财政政策有效
+C. 财政政策无效
+D. 两种政策同样有效
+51. 根据IS-LM模型，有（  ）。
+A. 投资增加，使国民收入增加，利率上升
+B. 投资增加，使国民收入减少，利率上升
+C. 货币供给量增加，使国民收入减少，利率下降
+D. 货币供给量增加，使国民收入减少，利率上升
+52. 当货币供给量和价格水平不变，货币需求为收入和利率的函数，则收入增加的是（  ）。
+A. 货币需求增加，利率上升
+B. 货币需求增加，利率下降
+C. 货币需求减少，利率上升
+D. 货币需求减少，利率下降
+53. 货币供给增加使LM右移△m·1/k，若要均衡收入变动接近于LM的移动量，则须是（  ）。
+A. LM陡峭，IS也陡峭
+B. LM和IS一样陡峭
+C. LM陡峭而IS平缓
+D. LM平缓而IS陡峭
+54. 如果净税收增加10亿美元，会使IS（  ）。
+A. 右移税收乘数乘以10亿美元
+B. 左移税收乘数乘以10亿美元
+C. 右移支出乘数乘以10亿美元
+D. 左移支出乘数乘以10亿美元
+55. IS曲线向右方移动的条件是（  ）。
+A. 总支出减少
+B. 总支出增加
+C. 价格水平上升
+D. 价格水平下降
+56. 如果中央银行要让总合需求增加，它可以（  ）货币供给，使利率（  ）。
+A. 增加，上升
+B. 增加，下降
+C. 减少，上升
+D. 减少，下降
+57. AD-AS模型是在IS-LM模型基础上推导出来的，它改变的一个基本假设是（  ）
+A. 投资由利率决定
+B. 货币需求受利率和收入的影响
+C. 价格不变
+D. 充分就业
+58. 在水平总供给曲线区域，决定价格的主导力量是（  ）
+A. 供给
+B. 需求
+C. 产出
+D. 以上均正确
+59. 其它条件不变，国际石油涨价，会引起短期总供给曲线（  ）。
+A. 向左移动
+B. 向右移动
+C. 保持不变
+D. 变为水平线
+60. 如果经济处于低于充分就业均衡水平，那么，总需求AD增加就会引起（  ）。
+A. 物价水平上升和实际国民生产总值增加
+B. 物价水平上升和实际国民生产总值减少
+C. 物价水平下降和实际国民生产总值增加
+D. 物价水平下降和实际国民生产总值减少
+61. AD曲线上任意一点都代表了（  ）。
+A. 产品市场和劳动量市场达到均衡
+B. 劳动力市场和货币市场达到均衡
+C. 产品市场和货币市场达到均衡
+D. 三个市场同时实现均衡
+62. 总供给曲线为正斜率时，单位原材料的实际成本增加总供给曲线移向（  ）。
+A. 右方，价格水平下降，实际产出增加
+B. 左方，价格水平下降，实际产出增加
+C. 右方，价格水平上升，实际产出减少
+D. 左方，价格水平上升，实际产出减少
+63. 如果政府采购支出增加，名义货币供给量减少，那么会出现（  ）。
+A. 总需求和价格将下降，利率上升
+B. 总需求和价格将上升，利率上升
+C. AD曲线将向右移动，AS曲线将向上移动
+D. 利率将上升，总需求和价格可能上升、下降或不变
+64. 总需求曲线向下倾斜的原因是（  ）。
+A. 随着价格水平的下降，居民的实际财富下降，他们将增加消费
+B. 随着价格水平的下降，居民的实际财富增加，他们将增加消费
+C. 随着价格水平的上升，居民的实际财富下降，他们将增加消费
+D. 随着价格水平的上升，居民的实际财富增加，他们将减少消费
+65. 1933年经济萧条之后，美国出现了较高的失业率，此时我们可以假定其总供给曲线斜率是正的，假如美国当局采取增加税收的政策，那么对美国经济的影响将（  ）。
+A. 价格上升，产量增加
+B. 价格上升，产量不变
+C. 价格不变，产量增加
+D. 价格下降，产量减少
+66. 如果中央银行采取扩张的货币政策，可以（  ）。
+A. 在公开市场买入债券，商业银行增加准备金，促使利率上升
+B. 在公开市场卖出债券，商业银行增加准备金，促使利率下跌
+C. 在公开市场买入债券，商业银行减少准备金，促使利率下跌
+D. 在公开市场卖出债券，商业银行减少准备金，促使利率上升
+67. 以货币资产的流动性为标准，以下货币属于M1的是（  ）。
+A. 定期存款、活期存款
+B. 活期存款、硬币
+C. 定期存款、证券
+D. 外汇储蓄、纸币
+68. 扩张性财政政策和紧缩性货币政策的混合结果是（  ）。
+A. 利率下降
+B. 利率上升
+C. 收入下降
+D. 收入增加
+69. 经济处于流动性陷阱即凯恩斯陷阱中，有（  ）。
+A. 货币政策和财政政策都十分有效
+B. 货币政策和财政政策都无效
+C. 货币政策无效，财政政策有效
+D. 货币政策有效，财政政策无效
+70. 经济中存在失业时，应采取的财政政策是（  ）。
+A. 增加政府支出
+B. 提高个人所得税
+C. 提高公司所得税
+D. 增加货币发行
+71. 中央银行卖出债券导致的结果有（  ）。
+A. 商业银行的准备金减少
+B. 货币供给增加
+C. 商业银行的准备金增多
+D. 货币供给减少
+72. 内在稳定器的功能（  ）。
+A. 旨在减少周期性的波动
+B. 旨在稳定收入，刺激价格波动
+C. 旨在保持经济稳定
+D. 旨在推迟经济的衰退
+73. 中央银行在公开市场卖出政府债券是试图（  ）。
+A. 收益一笔资金帮助政府弥补财政赤字
+B. 减少商业银行在中央银行的存款
+C. 通过买卖债券获取差价利益
+D. 减少流通中的基础货币以紧缩货币供给
+74. 扩张性财政政策对经济的影响是（  ）。
+A. 加剧了通货膨胀但减轻了政府债务
+B. 缓和了萧条也减轻了政府债务
+C. 缓和了经济萧条但增加了政府债务
+D. 缓和了通货膨胀但增加了政府债务
+75. 以货币资产的流动性为标准，以下货币属于M1的是（  ）。
+A. 企业活期存款
+B. 企业定期存款
+C. 外汇储蓄
+D. 居民定期储量存款
+76. 如果名义GDP为400元，实际GDP为200元，且货币供给为100元，则（  ）
+A. 物价水平为1/2，且流通速度为2。
+B. 物价水平为1/2，且流通速度为4。
+C. 物价水平为2，且流通速度为2。
+D. 物价水平为2，且流通速度为4。
+77. 下列叙述何者正确？（  ）
+A. 物价膨胀造成整个社会的无谓损失。
+B. 物价膨胀造成资源从政府转移到家户。
+C. 人们可以藉由增加货币的持有来规避通货膨胀税。
+D. 以上皆是。
+78. “滞胀”理论用菲利普斯曲线表示是（  ）
+A. 一条垂直的菲利普斯曲线。
+B. 一条斜率为正的直线。
+C. 短期菲利普斯曲线的不断外移。
+D. 一个斜率为负的直线。
+79. 经济之所以会发生周期性的波动，是因为（  ）。
+A. 乘数的作用
+B. 加速数的作用
+C. 乘数和加速数的交织作用
+D. 外部经济因素的变动
+80. 如果经济形成通货膨胀压力，但因价格管制没有形成物价上涨，则此时经济（  ）
+A. 不存在通货膨胀
+B. 存在抑制性通货膨胀
+C. 存在超级通货膨胀
+D. 存在温和通货膨胀
+81. 假设奥肯系数为2，如果潜在产出水平为4000，自然失业率为4%，实际失业率为6.5%，那么实际产出水平为（  ）。
+A. 3800
+B. 3400
+C. 3600
+D. 3200
+82. 一个负的总供给冲击将可能产生（  ）。
+A. 挤出效应
+B. 经济滞涨
+C. 供给曲线右移
+D. 需求曲线右移
+83. 菲利普斯曲线描述了（  ）之间的关系。
+A. 失业与通货膨胀
+B. 失业与产量
+C. 总需求与总供给
+D. 通货膨胀与产量
+84. 根据效率工资理论，下列说法错误的是（  ）。
+A. 效率工资是企业自愿提供的
+B. 效率工资高于市场均衡工资
+C. 效率工资有利于降低工人离职率
+D. 较高的效率工资容易养懒人
+85. 根据菲利普斯曲线，降低通货膨胀率的办法是（  ）。
+A. 减少货币供给量
+B. 降低失业率
+C. 提高失业率
+D. 增加财政赤字
+86. 经济周期的中心是（  ）。
+A. 价格的波动
+B. 利率的波动
+C. 国民收入的波动
+D. 就业率的波动
+87. （  ）将引起美元对日元的贬值。
+A. 美国的货币供给增加
+B. 美国的利率上升
+C. 日本的利率下降
+D. 日本从美国进口增加
+88. 在浮动汇率下，如果国际收支出现逆差，不可采用的方法是（  ）。
+A. 使BP曲线向右移动
+B. 使IS曲线向右移动
+C. 使LM曲线向右移动
+D. 调低国内价格水平
+89. 如果人民币对美元汇率由8元/美元变为6元/美元，则意味着（  ）。
+A. 人民币升值，对国内出口商是利好
+B. 人民币贬值，对国内出口商是利好
+C. 人民币升值，对国内进口商是利好
+D. 人民币贬值，对国内进口商是利好
+90. 在其他条件不变时，下列哪一项会导致一国的净出口减少（  ）。
+A. 本币贬值和收入下降
+B. 本币贬值和收入提高
+C. 本币升值和收入下降
+D. 本币升值和收入提高
+91. 根据蒙代尔——弗莱明模型，在固定汇率制度下，有（  ）。
+A. 财政政策无效
+B. 货币政策无效
+C. 财政政策中立
+D. 货币政策有效
+92. 在资本可以充分流动的开放经济条件下，紧缩性货币政策会导致（  ）。
+A. 总产出下降和本国货币升值
+B. 总产出上升和本国货币贬值
+C. 总产出上升和本国货币升值
+D. 总产出下降和本国货币贬值
+93. 为提高经济增长率，可采取的措施是（  ）。
+A. 加强政府的宏观调控
+B. 刺激消费水平
+C. 减少工作时间
+D. 推广基础科学和应用科学的研究成果
+94. 下列计入当年的国内生产总值（GDP）的是（  ）。
+A. 政府转移支付
+B. 家务劳动的价值
+C. 企业当期新增存货
+D. 中间产品的价值
+95. 如果一国（或地区）的国民生产总值（GNP）高于国内生产总值（GDP），说明该国公民从外国取得的收入（  ）外国公民从该国取得的收入。
+A. 大于
+B. 小于
+C. 等于
+D. 以上都有可能
+96. 已知某经济社会总消费为100亿元，投资额200亿元，政府支出300亿元，出口70亿元，进口30亿元，按照支出法计算，该经济的GDP为（  ）亿元。
+A. 670
+B. 630
+C. 640
+D. 560
+97. 失业率是指（  ）。
+A. 失业人数占劳动力总数的百分比
+B. 失业人数占整个国家人口数的百分比
+C. 失业人数占就业人口数的百分比
+D. 失业人数占劳动力资源的百分比
+98. 某个纺织工人因为纺织业不景气而失去工作，这种失业属于（  ）。
+A. 摩擦性失业
+B. 结构性失业
+C. 周期性失业
+D. 永久性失业
+99. 假设三部门经济的消费函数为C=150+0.8（Y-T），若政府税收T与投资I同时增加100亿元，则按照乘数原理，均衡国民收入水平将（  ）。
+A. 增加200亿元
+B. 增加100亿元
+C. 减少50亿元
+D. 保持不变
+100. 以下关于IS曲线，表述正确的是（  ）。
+A. IS曲线表示实际利率与总投资的关系
+B. 实际利率与总产出呈同方向变化关系
+C. IS曲线上的任意一点，都实现了货币市场均衡
+D. 在IS曲线上方的任意一点，都有 I ＜ S
+101. 若政府采取减税政策，其它条件不变，根据IS-LM模型，下列说法正确的是（  ）。
+A. 均衡利率下降，均衡产出减少
+B. 均衡利率上升，均衡产出减少
+C. 均衡利率下降，均衡产出增加
+D. 均衡利率上升，均衡产出增加
+102. 在通货膨胀的类型中，因工资水平上涨而引起的通货膨胀属于（  ）通货膨胀。
+A. 需求拉动型
+B. 成本推进型
+C. 结构性
+D. 隐性
+103. 经济周期的四个阶段依次是（  ）。
+A. 繁荣、衰退、萧条、复苏
+B. 繁荣、复苏、衰退、萧条
+C. 衰退、复苏、萧条、繁荣
+D. 衰退、繁荣、复苏、萧条
+104. 根据蒙代尔—弗莱明模型，在固定汇率制度下（  ）。
+A. 财政政策无效
+B. 货币政策无效
+C. 财政政策与货币政策都有效
+D. 财政政策与货币政策都无效
+105. 如果一个国家的总出口大于总进口，则意味着该国对外贸易处于（  ）状态。
+A. 贸易逆差
+B. 贸易平衡
+C. 贸易赤字
+D. 贸易顺差
+106. 某国在充分就业下的产出为5000亿元，而自然失业率为5%。假设现在的失业率为8%，根据奥肯定律，当奥肯系数为2时，该国目前的产出为（  ）。
+A. 4500亿元
+B. 4900亿元
+C. 4800亿元
+D. 4700亿元
+107. 下列关于“挤出效应”的描述错误的是（  ）。
+A. 通常由财政扩张引起
+B. 通常伴随利率上升
+C. 其结果为政府行为挤出私人投资
+D. 通常因货币紧缩引起
+108. 宏观经济学研究的中心问题是（  ）。
+A. 企业的定价决策
+B. 国民收入的决定与经济增长
+C. 消费者的效用最大化
+D. 单一市场的供求平衡
+109. 下列哪一项不应计入当年的国内生产总值（GDP）？（  ）
+A. 农民今年生产并卖出的小麦
+B. 汽车制造厂今年生产的新汽车
+C. 大学生买的一辆二手自行车
+D. 居民今年购买的新建商品房
+110. 在消费函数C=a+bY 中，a代表的经济学含义是（  ）。
+A. 自发消费
+B. 边际消费倾向
+C. 平均消费倾向
+D. 边际储蓄倾向
+111. 实际GDP等于（  ）。
+A. 名义GDP减去通货膨胀率
+B. 名义GDP乘以价格指数
+C. 名义GDP除以GDP平减指数
+D. 最终产品的数量总和
+112. 当边际储蓄倾向（MPS）为0.2时，简单的投资乘数是（  ）。
+A. 0.2
+B. 1.25
+C. 4
+D. 5
+113. 在国民收入核算中，按支出法计算GDP，包含的四个基本部分是（  ）。
+A. 消费、储蓄、投资、政府支出
+B. 消费、投资、政府购买、净出口
+C. 工资、利息、地租、利润
+D. 消费、投资、净出口、税收
+114. IS曲线向右下方倾斜的原因是（  ）。
+A. 利率上升，投资增加，收入增加
+B. 利率上升，投资减少，收入减少
+C. 利率下降，投资减少，收入减少
+D. 利率下降，储蓄增加，收入增加
+115. 一个刚从大学毕业的学生正在寻找工作，这种失业属于（  ）。
+A. 摩擦性失业
+B. 结构性失业
+C. 周期性失业
+D. 季节性失业
+116. 最狭义的货币供给量M1通常包括（  ）。
+A. 现金和活期存款
+B. 定期存款和股票
+C. 债券和房地产
+D. 黄金和外汇储备
+117. 凯恩斯的货币需求理论认为，人们对货币的投机需求主要取决于（  ）。
+A. 收入水平
+B. 利率水平
+C. 消费水平
+D. 物价水平
+118. 扩张性财政政策通常包括（  ）。
+A. 增加政府支出和减少税收
+B. 减少政府支出和增加税收
+C. 增加政府支出和增加税收
+D. 减少政府支出和减少税收
+119. 如果中央银行在公开市场上大量买入国债，会导致（  ）。
+A. 货币供给量减少
+B. 货币供给量增加
+C. 利率上升
+D. 投资减少
+120. IS曲线描述的是哪个市场达到宏观均衡时的状态？（  ）
+A. 货币市场
+B. 产品市场
+C. 劳动力市场
+D. 外汇市场
+121. 菲利普斯曲线在短期内表明（  ）之间存在交替关系（此消彼长）。
+A. 经济增长与失业
+B. 通货膨胀与失业
+C. 利率与投资
+D. 消费与储蓄
+122. 政府实施扩张性财政政策导致利率上升，从而使得私人投资减少的现象被称为（  ）。
+A. 乘数效应
+B. 挤出效应
+C. 财富效应
+D. 替代效应
+123. 奥肯定律描述的是（  ）之间的反向变动关系。
+A. 失业率与经济增长率
+B. 通货膨胀与失业率
+C. 利率与投资
+D. 消费与储蓄
+124. 在直接标价法下，如果一定单位的外币可以兑换更多的人民币，这说明人民币（  ），对我国的出口（  ）。
+A. 贬值；有利
+B. 贬值；不利
+C. 升值；有利
+D. 升值；不利
+125. 根据新古典经济增长模型（索洛模型），决定一个国家长期经济持续增长的根本动力是（  ）。
+A. 人口增长
+B. 储蓄率增加
+C. 资本积累
+D. 技术进步
+126. 宏观经济政策的四大基本目标是（  ）。
+A. 充分就业、物价稳定、经济增长、国际收支平衡
+B. 充分就业、汇率稳定、经济增长、国际收支平衡
+C. 减少赤字、物价稳定、经济增长、国际收支平衡
+D. 充分就业、物价稳定、产业升级、国际收支平衡
+参考答案
+1. B    2. A    3. C    4. D    5. B
+6. B    7. B    8. A    9. A    10. D
+11. B    12. D    13. A    14. A    15. C
+16. D    17. B    18. A    19. A    20. D
+21. A    22. C    23. D    24. A    25. D
+26. A    27. A    28. A    29. B    30. D
+31. C    32. A    33. B    34. C    35. D
+36. D    37. B    38. A    39. C    40. A
+41. C    42. A    43. C    44. A    45. C
+46. A    47. A    48. C    49. B    50. B
+51. A    52. A    53. C    54. B    55. B
+56. B    57. C    58. A    59. A    60. A
+61. C    62. D    63. D    64. B    65. D
+66. C    67. B    68. B    69. C    70. A
+71. D    72.A   73. D    74. C    75. A
+76. D    77. A    78. C    79. C    80. B
+81. A    82. B    83. A    84. D    85. C
+86. C    87. A    88. C    89. C    90. D
+91. B    92. A    93. D    94. C    95. A
+96. C    97. A    98. B    99. B    100. D
+101. D    102. B    103. A    104. B    105. D
+106. D    107. D    108. B    109. C    110. A
+111. C    112. D    113. B    114. B    115. A
+116. A    117. B    118. A    119. B    120. B
+121. B    122. B    123. A    124. A    125. D
+126. A`;
+
+    const STORAGE_KEY = "macroQuiz.v1";
+
+    function normalizeAnswerLetters(text) {
+      return text
+        .replace(/[Ａ-Ｚ]/g, ch => String.fromCharCode(ch.charCodeAt(0) - 0xFEE0))
+        .toUpperCase()
+        .replace(/[^A-Z]/g, "");
+    }
+
+    /**
+     * parseQuestions(rawText)
+     * 将纯文本题库拆成题目对象，并合并文末“参考答案”。
+     *
+     * 当前题库依赖的规则：
+     *   题号：行首的“1. / 1． / 1、”；选项：行首的“A. / B、 / C：”等；
+     *   答案区：独立的“参考答案”行；答案项：“题号 + 点号 + 一个或多个 A-Z 字母”；
+     *   解析区：题干区或答案区的“解析：/ 答案解析：/ 说明：”。
+     *
+     * 正则集中在 questionPattern、optionPattern、answerPattern 三个常量里。
+     * 增加题库格式时优先改它们；多字母答案（如 AB、A,C）会自动判为多选。
+     */
+    function parseQuestions(rawText) {
+      const lines = rawText.replace(/\r\n?/g, "\n").replace(/\u00a0/g, " ").split("\n");
+      const issues = [];
+      const answerTitlePattern = /^参考答案$/;
+      const questionPattern = /^(\d+)\s*[.．、]\s*(.+)$/;
+      const optionPattern = /^([A-Za-zＡ-Ｚ])\s*[.．、:：]\s*(.*)$/;
+      const explanationPattern = /^(?:答案解析|解析|说明)\s*[:：]\s*(.*)$/;
+      const answerPattern = /(?:^|\s)(\d+)\s*[.．、]\s*([A-Z](?:[,\s、/]*[A-Z])*)/g;
+
+      const answerTitleIndex = lines.findIndex(line => answerTitlePattern.test(line.trim()));
+      if (answerTitleIndex < 0) issues.push("未找到“参考答案”标题");
+
+      const bodyLines = answerTitleIndex < 0 ? lines : lines.slice(0, answerTitleIndex);
+      const answerLines = answerTitleIndex < 0 ? [] : lines.slice(answerTitleIndex + 1);
+      const answerMap = new Map();
+
+      for (const line of answerLines) {
+        answerPattern.lastIndex = 0;
+        let match;
+        while ((match = answerPattern.exec(line)) !== null) {
+          const number = Number(match[1]);
+          const letters = normalizeAnswerLetters(match[2]);
+          if (answerMap.has(number)) issues.push(`参考答案中的第 ${number} 题重复`);
+          answerMap.set(number, letters);
+        }
+      }
+
+      const questions = [];
+      let current = null;
+      let lastField = "";
+      let inMaterialBlock = false;
+      let readingMaterial = false;
+      let blockMaterial = [];
+
+      const flushQuestion = () => {
+        if (!current) return;
+        current.stem = current.stem.trim();
+        current.explanation = current.explanation.trim();
+        current.material = inMaterialBlock ? blockMaterial.map(line => line.trim()).filter(Boolean) : null;
+        current.options = current.options.map(option => ({ key: option.key, text: option.text.trim() }));
+        questions.push(current);
+        current = null;
+        lastField = "";
+      };
+
+      for (const originalLine of bodyLines) {
+        const line = originalLine.trim();
+        if (!line) continue;
+
+        if (line === "@@资料块开始") {
+          flushQuestion();
+          inMaterialBlock = true;
+          readingMaterial = true;
+          blockMaterial = [];
+          continue;
+        }
+        if (line === "@@资料文本结束") {
+          readingMaterial = false;
+          continue;
+        }
+        if (line === "@@资料块结束") {
+          flushQuestion();
+          inMaterialBlock = false;
+          readingMaterial = false;
+          blockMaterial = [];
+          continue;
+        }
+        if (readingMaterial) {
+          blockMaterial.push(line);
+          continue;
+        }
+
+        const questionMatch = line.match(questionPattern);
+        if (questionMatch) {
+          flushQuestion();
+          const number = Number(questionMatch[1]);
+          current = { id: number, number, stem: questionMatch[2].trim(), options: [], explanation: "", material: null, correct: [], type: "single" };
+          lastField = "stem";
+          continue;
+        }
+
+        if (!current) continue;
+
+        const optionMatch = line.match(optionPattern);
+        if (optionMatch) {
+          current.options.push({ key: normalizeAnswerLetters(optionMatch[1]), text: optionMatch[2].trim() });
+          lastField = "option";
+          continue;
+        }
+
+        const explanationMatch = line.match(explanationPattern);
+        if (explanationMatch) {
+          current.explanation = explanationMatch[1].trim();
+          lastField = "explanation";
+          continue;
+        }
+
+        // 题库中若出现跨段题干、跨行选项或解析，也接到上一字段，避免静默丢失。
+        if (lastField === "option" && current.options.length) {
+          current.options[current.options.length - 1].text += "\n" + line;
+        } else if (lastField === "explanation") {
+          current.explanation += "\n" + line;
+        } else {
+          current.stem += "\n" + line;
+        }
+      }
+      flushQuestion();
+
+      const seenNumbers = new Set();
+      for (const question of questions) {
+        if (seenNumbers.has(question.number)) issues.push(`题目编号 ${question.number} 重复`);
+        seenNumbers.add(question.number);
+
+        const answer = answerMap.get(question.number);
+        if (!answer) {
+          issues.push(`第 ${question.number} 题缺少参考答案`);
+        } else {
+          question.correct = [...new Set(answer.split(""))].sort();
+          question.type = question.correct.length > 1 ? "multiple" : "single";
+        }
+        if (question.options.length < 2) issues.push(`第 ${question.number} 题选项少于 2 个`);
+        const validKeys = new Set(question.options.map(option => option.key));
+        if (question.correct.some(key => !validKeys.has(key))) issues.push(`第 ${question.number} 题的答案不在选项中`);
+      }
+      for (const number of answerMap.keys()) {
+        if (!seenNumbers.has(number)) issues.push(`参考答案中的第 ${number} 题在题干区不存在`);
+      }
+
+      return { questions, issues };
+    }
+
+    const parsedBank = parseQuestions(RAW_BANK);
+    const QUESTIONS = parsedBank.questions;
+    const QUESTION_BY_ID = new Map(QUESTIONS.map(question => [question.id, question]));
+
+    function defaultState() {
+      return {
+        version: 1,
+        theme: "auto",
+        view: "practice",
+        mode: "sequence",
+        current: { sequence: 0, wrong: 0 },
+        answers: {},
+        wrongBook: {},
+        questionStats: {},
+        stats: { totalAttempts: 0, totalCorrect: 0, sessionAttempts: 0, sessionCorrect: 0 }
+      };
+    }
+
+    function storageIsAvailable() {
+      try {
+        const probe = "__macroQuiz_storage_probe__";
+        localStorage.setItem(probe, "1");
+        localStorage.removeItem(probe);
+        return true;
+      } catch (error) {
+        return false;
+      }
+    }
+
+    let hasLocalStorage = storageIsAvailable();
+
+    function loadState() {
+      const base = defaultState();
+      if (!hasLocalStorage) return base;
+      try {
+        const saved = JSON.parse(localStorage.getItem(STORAGE_KEY) || "null");
+        if (!saved || typeof saved !== "object" || Array.isArray(saved)) return base;
+        const merged = {
+          ...base,
+          ...saved,
+          current: { ...base.current, ...(saved.current && typeof saved.current === "object" ? saved.current : {}) },
+          stats: { ...base.stats, ...(saved.stats && typeof saved.stats === "object" ? saved.stats : {}) }
+        };
+        for (const key of ["answers", "wrongBook", "questionStats"]) {
+          if (!merged[key] || typeof merged[key] !== "object" || Array.isArray(merged[key])) merged[key] = {};
+        }
+        if (!["auto", "light", "dark"].includes(merged.theme)) merged.theme = "auto";
+        if (!["practice", "wrongbook", "stats"].includes(merged.view)) merged.view = "practice";
+        if (!["sequence", "wrong"].includes(merged.mode)) merged.mode = "sequence";
+        return merged;
+      } catch (error) {
+        return base;
+      }
+    }
+
+    let state = loadState();
+    let wrongSort = "count";
+    let statsSort = "wrong";
+    let pendingKeys = new Set();
+    let pendingForQuestion = null;
+    let toastTimer = 0;
+    let resetStage = 1;
+
+    if (!QUESTIONS.length) {
+      document.body.innerHTML = '<main style="max-width:680px;margin:80px auto;padding:24px;font-family:sans-serif"><h1>题库载入失败</h1><p>RAW_BANK 中没有可识别的题目，请检查 parseQuestions() 中的题目与答案正则为题库格式。</p></main>';
+      throw new Error("题库为空，无法启动应用");
+    }
+
+    const $ = selector => document.querySelector(selector);
+    const escapeHtml = value => String(value ?? "").replace(/[&<>"']/g, ch => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[ch]));
+    const multiline = value => escapeHtml(value).replace(/\n/g, "<br>");
+
+    function saveState() {
+      if (!hasLocalStorage) return false;
+      try {
+        localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
+        return true;
+      } catch (error) {
+        showToast("保存失败：浏览器存储空间不足或已被禁用");
+        return false;
+      }
+    }
+
+    function showToast(message) {
+      const toast = $("#toast");
+      if (!toast) return;
+      clearTimeout(toastTimer);
+      toast.textContent = message;
+      toast.classList.add("show");
+      toastTimer = setTimeout(() => toast.classList.remove("show"), 2300);
+    }
+
+    function effectiveTheme() {
+      if (state.theme !== "auto") return state.theme;
+      return window.matchMedia && window.matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light";
+    }
+
+    function applyTheme() {
+      const theme = effectiveTheme();
+      document.documentElement.dataset.theme = theme;
+      const themeColor = document.querySelector('meta[name="theme-color"]');
+      if (themeColor) themeColor.content = theme === "dark" ? "#101815" : "#f4f7f5";
+      $("#themeIcon").textContent = theme === "dark" ? "☀" : "☾";
+      $("#themeLabel").textContent = theme === "dark" ? "浅色模式" : "深色模式";
+      $("#themeToggle").setAttribute("aria-label", theme === "dark" ? "切换到浅色模式" : "切换到深色模式");
+    }
+
+    function resetPending() {
+      pendingKeys = new Set();
+      pendingForQuestion = null;
+    }
+
+    // 手机端题号面板：使用底部抽屉和遮罩，避免长题号列表把题目挤出首屏。
+    function setMobilePaletteOpen(open) {
+      const card = $(".palette-card");
+      const backdrop = $("#paletteBackdrop");
+      const toggle = $("#paletteToggle");
+      if (!card || !backdrop || !toggle) return;
+      const shouldOpen = Boolean(open) && window.innerWidth <= 860;
+      card.classList.toggle("mobile-open", shouldOpen);
+      backdrop.classList.toggle("show", shouldOpen);
+      document.body.classList.toggle("palette-open", shouldOpen);
+      toggle.setAttribute("aria-expanded", String(shouldOpen));
+      toggle.textContent = shouldOpen ? "关闭" : "展开题号";
+    }
+
+    function openPaletteNavigation() {
+      if (window.innerWidth <= 860) {
+        setMobilePaletteOpen(true);
+      } else {
+        $(".palette-card").scrollIntoView({ behavior: "smooth", block: "start" });
+      }
+    }
+
+    function ensurePending(question) {
+      if (pendingForQuestion !== question.id) {
+        pendingKeys = new Set();
+        pendingForQuestion = question.id;
+      }
+    }
+
+    function activeList() {
+      if (state.mode === "wrong") return QUESTIONS.filter(question => Boolean(state.wrongBook[question.id]));
+      return QUESTIONS;
+    }
+
+    function activeContext() {
+      const list = activeList();
+      if (!list.length) return { list, index: -1, question: null };
+      const savedIndex = Number.isFinite(Number(state.current[state.mode])) ? Number(state.current[state.mode]) : 0;
+      const index = Math.max(0, Math.min(list.length - 1, savedIndex));
+      state.current[state.mode] = index;
+      return { list, index, question: list[index] };
+    }
+
+    function modeLabel(mode = state.mode) {
+      return mode === "wrong" ? "只做错题" : "顺序练习";
+    }
+
+    function formatDate(timestamp) {
+      if (!timestamp) return "—";
+      const date = new Date(timestamp);
+      if (Number.isNaN(date.getTime())) return "—";
+      const pad = number => String(number).padStart(2, "0");
+      return `${date.getMonth() + 1}月${date.getDate()}日 ${pad(date.getHours())}:${pad(date.getMinutes())}`;
+    }
+
+    function accuracy(correct, attempts) {
+      return attempts > 0 ? `${Math.round(correct / attempts * 100)}%` : "—";
+    }
+
+    function setView(view, mode) {
+      if (view === "practice" && mode) state.mode = mode;
+      state.view = view;
+      setMobilePaletteOpen(false);
+      resetPending();
+      saveState();
+      renderAll();
+    }
+
+    function goTo(index) {
+      const list = activeList();
+      if (!list.length) return;
+      state.current[state.mode] = Math.max(0, Math.min(list.length - 1, index));
+      state.view = "practice";
+      setMobilePaletteOpen(false);
+      resetPending();
+      saveState();
+      renderAll();
+    }
+
+    function submitAnswer(keys) {
+      const { question } = activeContext();
+      if (!question || state.answers[question.id]) return;
+      const selected = [...new Set(keys.map(normalizeAnswerLetters).filter(Boolean))].sort();
+      if (!selected.length) return;
+      const isCorrect = selected.length === question.correct.length && selected.every((key, index) => key === question.correct[index]);
+      const now = Date.now();
+      const perQuestion = state.questionStats[question.id] || { attempts: 0, correct: 0, wrong: 0, lastAnsweredAt: 0 };
+      perQuestion.attempts += 1;
+      perQuestion[isCorrect ? "correct" : "wrong"] += 1;
+      perQuestion.lastAnsweredAt = now;
+
+      state.questionStats[question.id] = perQuestion;
+      state.stats.totalAttempts += 1;
+      state.stats.sessionAttempts += 1;
+      if (isCorrect) {
+        state.stats.totalCorrect += 1;
+        state.stats.sessionCorrect += 1;
+      } else {
+        state.stats.totalCorrect = Math.max(0, Number(state.stats.totalCorrect) || 0);
+        state.wrongBook[question.id] = {
+          count: perQuestion.wrong,
+          firstWrongAt: state.wrongBook[question.id]?.firstWrongAt || now,
+          lastWrongAt: now
+        };
+      }
+      state.answers[question.id] = { selected, correct: isCorrect, answeredAt: now };
+      saveState();
+      renderAll();
+    }
+
+    function renderSidebar() {
+      document.querySelectorAll("[data-nav]").forEach(button => {
+        const nav = button.dataset.nav;
+        const mode = button.dataset.mode || state.mode;
+        const active = (nav === "practice" && state.view === "practice" && mode === state.mode) ||
+          (nav !== "practice" && state.view === nav);
+        button.classList.toggle("active", active);
+        button.setAttribute("aria-current", active ? "page" : "false");
+      });
+
+      const wrongCount = Object.keys(state.wrongBook).filter(id => QUESTION_BY_ID.has(Number(id))).length;
+      $("#sequenceCount").textContent = QUESTIONS.length;
+      $("#wrongModeCount").textContent = wrongCount;
+      $("#wrongBookCount").textContent = wrongCount;
+
+      const { list, index } = activeContext();
+      const answered = list.filter(question => Boolean(state.answers[question.id])).length;
+      const correct = list.filter(question => state.answers[question.id]?.correct === true).length;
+      const wrong = answered - correct;
+      const percent = list.length ? Math.round(answered / list.length * 100) : 0;
+      $("#sideModeName").textContent = modeLabel();
+      $("#sideProgressText").textContent = `${answered} / ${list.length}`;
+      $("#sideProgressBar").style.width = `${percent}%`;
+      $("#sideAnswered").textContent = answered;
+      $("#sideCorrect").textContent = correct;
+      $("#sideWrong").textContent = wrong;
+
+      const grid = $("#paletteGrid");
+      if (!list.length) {
+        grid.innerHTML = '<p style="grid-column:1/-1;color:var(--muted);font-size:13px;margin:5px 0">暂无错题</p>';
+        return;
+      }
+      grid.innerHTML = list.map((question, position) => {
+        const answer = state.answers[question.id];
+        const classes = ["palette-btn"];
+        if (position === index) classes.push("current");
+        if (answer) classes.push(answer.correct ? "correct" : "wrong");
+        const status = answer ? (answer.correct ? "答对" : "答错") : "未答";
+        return `<button class="${classes.join(" ")}" type="button" data-jump="${position}" aria-label="跳转到第 ${question.number} 题，${status}" aria-current="${position === index ? "true" : "false"}">${question.number}</button>`;
+      }).join("");
+      grid.querySelectorAll("[data-jump]").forEach(button => {
+        button.addEventListener("click", () => {
+          goTo(Number(button.dataset.jump));
+          setMobilePaletteOpen(false);
+        });
+      });
+    }
+
+    function renderMaterial(material) {
+      if (!material || !material.length) return "";
+      const rows = material.map(line => line.split("|").map(cell => cell.trim()));
+      const isTable = rows.length >= 2 && rows.every(row => row.length === rows[0].length && row.length > 1);
+      if (!isTable) {
+        return `<section class="material-card"><div class="material-kicker">资料</div><p class="material-text">${escapeHtml(material.join("\n"))}</p></section>`;
+      }
+      const [head, ...body] = rows;
+      return `<section class="material-card"><div class="material-kicker">资料</div><div class="material-table-wrap"><table class="material-table"><thead><tr>${head.map(cell => `<th>${escapeHtml(cell)}</th>`).join("")}</tr></thead><tbody>${body.map(row => `<tr>${row.map(cell => `<td>${escapeHtml(cell)}</td>`).join("")}</tr>`).join("")}</tbody></table></div></section>`;
+    }
+
+    function renderPractice() {
+      const { list, index, question } = activeContext();
+      if (!question) {
+        return `<section class="panel empty-state"><div class="empty-icon" aria-hidden="true">✓</div><h3>错题本是空的</h3><p>做错的题会自动收录到这里。先去做一组顺序练习，或者清空旧记录后再开始。</p><button class="btn primary" id="goSequenceEmpty" type="button">开始顺序练习</button></section>`;
+      }
+
+      ensurePending(question);
+      const answer = state.answers[question.id];
+      const isMultiple = question.type === "multiple";
+      const answered = list.filter(item => Boolean(state.answers[item.id])).length;
+      const progressPercent = Math.round(answered / list.length * 100);
+      const wrongTotal = state.questionStats[question.id]?.wrong || 0;
+      const selected = answer ? answer.selected : (isMultiple ? [...pendingKeys] : []);
+
+      const optionsHtml = question.options.map(option => {
+        const chosen = selected.includes(option.key);
+        const classes = ["option"];
+        let stateMark = "";
+        if (!answer && isMultiple && chosen) {
+          classes.push("pending");
+          stateMark = `<span class="option-state" aria-hidden="true">●</span>`;
+        } else if (answer) {
+          if (question.correct.includes(option.key)) {
+            classes.push("correct");
+            stateMark = `<span class="option-state" aria-hidden="true">✓</span>`;
+          } else if (chosen) {
+            classes.push("wrong");
+            stateMark = `<span class="option-state" aria-hidden="true">×</span>`;
+          }
+        }
+        return `<button class="${classes.join(" ")}" type="button" data-option="${escapeHtml(option.key)}" aria-pressed="${chosen}" ${answer ? "disabled" : ""}>
+          <span class="option-key">${escapeHtml(option.key)}</span>
+          <span class="option-text">${multiline(option.text)}</span>
+          ${stateMark}
+        </button>`;
+      }).join("");
+
+      const multiSubmit = isMultiple && !answer
+        ? `<div class="multi-submit"><span>多选题：可点选多项，已选 ${pendingKeys.size} 项</span><button class="btn primary" id="submitMultiBtn" type="button" ${pendingKeys.size ? "" : "disabled"}>提交答案</button></div>`
+        : "";
+
+      let feedback = "";
+      if (answer) {
+        const correctText = question.correct.join("、");
+        const selectedText = answer.selected.join("、") || "未作答";
+        const explanation = question.explanation
+          ? `<p class="explanation"><b>解析：</b>${multiline(question.explanation)}</p>`
+          : `<p class="no-explanation">原题库未提供本题解析。</p>`;
+        feedback = `<section class="feedback ${answer.correct ? "" : "wrong"}" aria-live="polite">
+          <div class="feedback-icon" aria-hidden="true">${answer.correct ? "✓" : "×"}</div>
+          <div>
+            <h3>${answer.correct ? "回答正确" : "回答错误"}${wrongTotal > 1 ? ` · 本题累计答错 ${wrongTotal} 次` : ""}</h3>
+            <div class="answer-line"><span><b>正确答案：</b><span class="answer-pill">${escapeHtml(correctText)}</span></span><span><b>你的答案：</b><span class="answer-pill">${escapeHtml(selectedText)}</span></span></div>
+            ${explanation}
+          </div>
+        </section>`;
+      }
+
+      const atLast = index === list.length - 1;
+      const finishBox = atLast && answer
+        ? `<div class="finish-box"><span>本轮已到最后一题，可以查看统计或整理错题。</span><div class="finish-actions"><button class="btn small" type="button" data-finish="wrongbook">错题本</button><button class="btn small primary" type="button" data-finish="stats">查看统计</button></div></div>`
+        : "";
+
+      return `<div class="question-view">
+        <div class="question-topline">
+          <div class="badges"><span class="badge">${modeLabel()}</span><span class="badge neutral">${isMultiple ? "多选题" : "单选题"}</span>${wrongTotal ? `<span class="badge wrong">累计错 ${wrongTotal} 次</span>` : ""}</div>
+          <button class="btn small soft" id="openPalette" type="button">题号跳转</button>
+        </div>
+        <div class="question-progress">
+          <div class="question-progress-row"><strong>第 ${index + 1} / ${list.length} 题</strong><span>已完成 ${answered} 题 · ${progressPercent}%</span></div>
+          <div class="progress-track" aria-hidden="true"><span style="width:${progressPercent}%"></span></div>
+        </div>
+        <article class="panel question-card">
+          ${renderMaterial(question.material)}
+          <div class="q-eyebrow">原题号 ${question.number}</div>
+          <h2 class="q-stem">${multiline(question.stem)}</h2>
+          <div class="options">${optionsHtml}</div>
+          ${multiSubmit}
+          ${!answer ? `<p class="mode-hint">${isMultiple ? "选好全部答案后点击“提交答案”；提交后不可修改。" : "点击选项后立即判题；判题后不可修改。"}</p>` : ""}
+          ${feedback}
+        </article>
+        <div class="question-actions">
+          <button class="btn" id="prevQuestion" type="button" ${index === 0 ? "disabled" : ""}>← 上一题</button>
+          <button class="btn primary" id="nextQuestion" type="button" ${atLast ? "disabled" : ""}>下一题 →</button>
+        </div>
+        ${finishBox}
+      </div>`;
+    }
+
+    function bindPracticeEvents() {
+      const { list, index, question } = activeContext();
+      if (!question) {
+        $("#goSequenceEmpty")?.addEventListener("click", () => setView("practice", "sequence"));
+        return;
+      }
+      const answer = state.answers[question.id];
+      $("#viewRoot").querySelectorAll("[data-option]").forEach(button => {
+        button.addEventListener("click", () => {
+          if (answer) return;
+          const key = button.dataset.option;
+          if (question.type === "multiple") {
+            if (pendingKeys.has(key)) pendingKeys.delete(key); else pendingKeys.add(key);
+            renderMain();
+          } else {
+            submitAnswer([key]);
+          }
+        });
+      });
+      $("#submitMultiBtn")?.addEventListener("click", () => {
+        if (pendingKeys.size) submitAnswer([...pendingKeys]);
+      });
+      $("#prevQuestion")?.addEventListener("click", () => goTo(index - 1));
+      $("#nextQuestion")?.addEventListener("click", () => goTo(index + 1));
+      $("#openPalette")?.addEventListener("click", openPaletteNavigation);
+      $("#viewRoot").querySelectorAll("[data-finish]").forEach(button => {
+        button.addEventListener("click", () => setView(button.dataset.finish));
+      });
+    }
+
+    function renderWrongBook() {
+      const entries = Object.entries(state.wrongBook)
+        .map(([id, entry]) => ({ question: QUESTION_BY_ID.get(Number(id)), entry }))
+        .filter(item => item.question);
+      entries.sort((a, b) => {
+        if (wrongSort === "recent") return b.entry.lastWrongAt - a.entry.lastWrongAt || a.question.id - b.question.id;
+        if (wrongSort === "number") return a.question.id - b.question.id;
+        return b.entry.count - a.entry.count || b.entry.lastWrongAt - a.entry.lastWrongAt || a.question.id - b.question.id;
+      });
+
+      const head = `<div class="content-head">
+        <div><h2>错题本</h2><p>共 ${entries.length} 道待复习错题。答错自动收录；再次答错会累计次数。</p></div>
+        <div class="content-tools">
+          <button class="btn primary" id="practiceWrongBtn" type="button" ${entries.length ? "" : "disabled"}>只做错题</button>
+          <button class="btn danger" id="clearWrongBtn" type="button" ${entries.length ? "" : "disabled"}>一键清空</button>
+        </div>
+      </div>`;
+
+      if (!entries.length) {
+        return `<section class="panel">${head}<div class="empty-state"><div class="empty-icon" aria-hidden="true">✓</div><h3>暂无错题</h3><p>答错的题会自动出现在这里。之后可在这里查看、重做、单题移除，或按错误次数排序。</p><button class="btn primary" type="button" id="goPracticeFromBook">去顺序练习</button></div></section>`;
+      }
+
+      const rows = entries.map(({ question, entry }) => {
+        const latest = state.answers[question.id];
+        const latestText = latest
+          ? `<span class="${latest.correct ? "wrong-ok" : "wrong-count"}">最近一次：${latest.correct ? "答对" : "答错"}（${escapeHtml(latest.selected.join("、"))}）${latest.correct ? " · 可移出错题本" : ""}</span>`
+          : `<span>已重置，等待重做</span>`;
+        return `<article class="wrong-row" data-wrong-id="${question.id}">
+          <div class="wrong-index">${question.number}</div>
+          <div class="wrong-main">
+            <p class="wrong-stem">${multiline(question.stem)}</p>
+            <div class="wrong-meta"><span class="wrong-count">答错 ${entry.count} 次</span><span>正确答案：${escapeHtml(question.correct.join("、"))}</span><span>最近答错：${formatDate(entry.lastWrongAt)}</span>${latestText}</div>
+          </div>
+          <div class="wrong-actions"><button class="btn small primary" type="button" data-redo="${question.id}">重做</button><button class="btn small soft" type="button" data-remove="${question.id}">移除</button></div>
+        </article>`;
+      }).join("");
+
+      const tools = `<div class="content-head">
+        <div><h2>错题本</h2><p>共 ${entries.length} 道错题 · 当前按${wrongSort === "count" ? "错误次数" : wrongSort === "recent" ? "最近答错时间" : "题号"}排列</p></div>
+        <div class="content-tools">
+          <select class="select" id="wrongSort" aria-label="错题排序方式">
+            <option value="count" ${wrongSort === "count" ? "selected" : ""}>错误次数最多</option>
+            <option value="recent" ${wrongSort === "recent" ? "selected" : ""}>最近答错优先</option>
+            <option value="number" ${wrongSort === "number" ? "selected" : ""}>题号顺序</option>
+          </select>
+          <button class="btn primary" id="practiceWrongBtn" type="button">只做错题</button>
+          <button class="btn danger" id="clearWrongBtn" type="button">一键清空</button>
+        </div>
+      </div>`;
+      return `<section class="panel">${tools}<div class="content-body"><div class="wrong-list">${rows}</div></div></section>`;
+    }
+
+    function bindWrongBookEvents() {
+      const startWrong = () => {
+        if (!Object.keys(state.wrongBook).length) return;
+        state.current.wrong = Math.max(0, Math.min(activeList().length - 1, Number(state.current.wrong) || 0));
+        setView("practice", "wrong");
+      };
+      $("#practiceWrongBtn")?.addEventListener("click", startWrong);
+      $("#goPracticeFromBook")?.addEventListener("click", () => setView("practice", "sequence"));
+      $("#goSequenceEmpty")?.addEventListener("click", () => setView("practice", "sequence"));
+      $("#wrongSort")?.addEventListener("change", event => {
+        wrongSort = event.target.value;
+        renderMain();
+      });
+      $("#clearWrongBtn")?.addEventListener("click", () => {
+        if (!Object.keys(state.wrongBook).length) return;
+        if (window.confirm("确定一键清空错题本吗？累计答题统计和各题历史错误次数会保留。")) {
+          state.wrongBook = {};
+          state.current.wrong = 0;
+          saveState();
+          renderAll();
+          showToast("错题本已清空");
+        }
+      });
+      $("#viewRoot").querySelectorAll("[data-remove]").forEach(button => {
+        button.addEventListener("click", () => {
+          const id = Number(button.dataset.remove);
+          delete state.wrongBook[id];
+          saveState();
+          renderAll();
+          showToast(`已从错题本移除原题 ${id}`);
+        });
+      });
+      $("#viewRoot").querySelectorAll("[data-redo]").forEach(button => {
+        button.addEventListener("click", () => {
+          const id = Number(button.dataset.redo);
+          delete state.answers[id];
+          state.mode = "wrong";
+          state.view = "practice";
+          const list = activeList();
+          state.current.wrong = Math.max(0, list.findIndex(question => question.id === id));
+          resetPending();
+          saveState();
+          renderAll();
+          showToast(`已重置原题 ${id}，可重新作答`);
+        });
+      });
+    }
+
+    function renderStats() {
+      const { stats } = state;
+      const wrongTotal = Object.keys(state.wrongBook).filter(id => QUESTION_BY_ID.has(Number(id))).length;
+      const rowData = QUESTIONS.map(question => ({ question, item: state.questionStats[question.id] || { attempts: 0, correct: 0, wrong: 0, lastAnsweredAt: 0 } }));
+      if (statsSort === "number") {
+        rowData.sort((a, b) => a.question.id - b.question.id);
+      } else {
+        rowData.sort((a, b) => b.item.wrong - a.item.wrong || b.item.attempts - a.item.attempts || a.question.id - b.question.id);
+      }
+
+      const rows = rowData.map(({ question, item }) => `<tr>
+        <td class="num"><b>${question.number}</b></td>
+        <td><div class="stem-cell" title="${escapeHtml(question.stem)}">${escapeHtml(question.stem)}</div></td>
+        <td class="num ${item.wrong ? "bad-count" : "zero"}">${item.wrong}</td>
+        <td class="num">${item.attempts}</td>
+        <td class="num">${accuracy(item.correct, item.attempts)}</td>
+        <td class="num">${formatDate(item.lastAnsweredAt)}</td>
+      </tr>`).join("");
+
+      return `<section class="panel">
+        <div class="content-head">
+          <div><h2>学习统计</h2><p>正确率按每次提交计算；重做同一道题也会计入新的作答。</p></div>
+          <div class="content-tools"><button class="btn soft" id="newSessionBtn" type="button">开始新一轮（清零“本次”）</button></div>
+        </div>
+        <div class="content-body">
+          <div class="stats-cards">
+            <div class="stat-card accent"><span class="stat-label">本次答题</span><strong class="stat-value">${Number(stats.sessionAttempts) || 0}</strong><span class="stat-note">当前统计周期</span></div>
+            <div class="stat-card"><span class="stat-label">本次正确率</span><strong class="stat-value">${accuracy(Number(stats.sessionCorrect) || 0, Number(stats.sessionAttempts) || 0)}</strong><span class="stat-note">${Number(stats.sessionCorrect) || 0} 次答对</span></div>
+            <div class="stat-card"><span class="stat-label">累计答题</span><strong class="stat-value">${Number(stats.totalAttempts) || 0}</strong><span class="stat-note">含重做次数</span></div>
+            <div class="stat-card"><span class="stat-label">累计正确率</span><strong class="stat-value">${accuracy(Number(stats.totalCorrect) || 0, Number(stats.totalAttempts) || 0)}</strong><span class="stat-note">${Number(stats.totalCorrect) || 0} 次答对</span></div>
+            <div class="stat-card warn"><span class="stat-label">错题总数</span><strong class="stat-value">${wrongTotal}</strong><span class="stat-note">当前错题本内题目</span></div>
+          </div>
+          <div class="section-row">
+            <div><h3>各题作答与错误次数</h3><p>共 ${QUESTIONS.length} 题；错误次数为累计值，移除错题不会抹去历史次数。</p></div>
+            <select class="select" id="statsSort" aria-label="统计表排序">
+              <option value="wrong" ${statsSort === "wrong" ? "selected" : ""}>错误次数最多</option>
+              <option value="number" ${statsSort === "number" ? "selected" : ""}>题号顺序</option>
+            </select>
+          </div>
+          <div class="table-wrap"><table class="stats-table">
+            <thead><tr><th>题号</th><th>题干</th><th>错误次数</th><th>作答次数</th><th>正确率</th><th>最近作答</th></tr></thead>
+            <tbody>${rows}</tbody>
+          </table></div>
+        </div>
+      </section>`;
+    }
+
+    function bindStatsEvents() {
+      $("#newSessionBtn")?.addEventListener("click", () => {
+        state.stats.sessionAttempts = 0;
+        state.stats.sessionCorrect = 0;
+        saveState();
+        renderAll();
+        showToast("“本次”统计已清零，累计记录和错题本保持不变");
+      });
+      $("#statsSort")?.addEventListener("change", event => {
+        statsSort = event.target.value;
+        renderMain();
+      });
+    }
+
+    function renderMain() {
+      const root = $("#viewRoot");
+      if (state.view === "wrongbook") {
+        root.innerHTML = renderWrongBook();
+        bindWrongBookEvents();
+      } else if (state.view === "stats") {
+        root.innerHTML = renderStats();
+        bindStatsEvents();
+      } else {
+        root.innerHTML = renderPractice();
+        bindPracticeEvents();
+      }
+      $("#storageNotice").hidden = hasLocalStorage;
+    }
+
+    function renderAll() {
+      applyTheme();
+      renderSidebar();
+      renderMain();
+    }
+
+    function drawResetDialog() {
+      const dialog = $("#resetDialog");
+      if (resetStage === 1) {
+        dialog.innerHTML = `<div class="dialog-body">
+          <div class="dialog-icon" aria-hidden="true">↺</div>
+          <h2 id="resetDialogTitle">重置全部进度？</h2>
+          <p>这会删除当前浏览器里此应用保存的所有学习记录：</p>
+          <ul><li>逐题作答结果与当前位置</li><li>本次、累计统计和各题错误次数</li><li>错题本及深浅色偏好</li></ul>
+          <div class="dialog-actions"><button class="btn" type="button" data-reset="cancel">取消</button><button class="btn danger" type="button" data-reset="next">继续</button></div>
+        </div>`;
+      } else {
+        dialog.innerHTML = `<div class="dialog-body">
+          <div class="dialog-icon" aria-hidden="true">!</div>
+          <h2 id="resetDialogTitle">请再次确认</h2>
+          <p>清空后无法恢复，需要从第 1 题重新开始。</p>
+          <div class="danger-box">这是第二次确认：将永久清空此应用的全部本地学习记录。</div>
+          <div class="dialog-actions"><button class="btn" type="button" data-reset="back">返回</button><button class="btn danger-solid" type="button" data-reset="confirm">确认清空</button></div>
+        </div>`;
+      }
+      dialog.querySelectorAll("[data-reset]").forEach(button => {
+        button.addEventListener("click", () => {
+          const action = button.dataset.reset;
+          if (action === "cancel") dialog.close();
+          if (action === "next") { resetStage = 2; drawResetDialog(); }
+          if (action === "back") { resetStage = 1; drawResetDialog(); }
+          if (action === "confirm") {
+            if (hasLocalStorage) {
+              try { localStorage.removeItem(STORAGE_KEY); } catch (error) { /* 页面内状态仍会重置 */ }
+            }
+            state = defaultState();
+            wrongSort = "count";
+            statsSort = "wrong";
+            resetPending();
+            dialog.close();
+            renderAll();
+            showToast("全部进度已重置");
+          }
+        });
+      });
+    }
+
+    function bindStaticEvents() {
+      $("#themeToggle").addEventListener("click", () => {
+        state.theme = effectiveTheme() === "dark" ? "light" : "dark";
+        saveState();
+        applyTheme();
+      });
+      $("#resetBtn").addEventListener("click", () => {
+        resetStage = 1;
+        drawResetDialog();
+        $("#resetDialog").showModal();
+      });
+      document.querySelectorAll("[data-nav]").forEach(button => {
+        button.addEventListener("click", () => {
+          const nav = button.dataset.nav;
+          setMobilePaletteOpen(false);
+          if (nav === "practice") setView("practice", button.dataset.mode);
+          else setView(nav);
+        });
+      });
+      $("#paletteToggle").addEventListener("click", () => {
+        setMobilePaletteOpen(false);
+      });
+      $("#paletteBackdrop").addEventListener("click", () => setMobilePaletteOpen(false));
+      window.addEventListener("resize", () => {
+        if (window.innerWidth > 860) setMobilePaletteOpen(false);
+      });
+
+      // 桌面端键盘快捷键：A/B/C… 作答，←/→ 切题；不干扰输入框、下拉框和弹窗。
+      document.addEventListener("keydown", event => {
+        if (event.key === "Escape" && $(".palette-card").classList.contains("mobile-open")) {
+          setMobilePaletteOpen(false);
+          return;
+        }
+        if (state.view !== "practice" || $("#resetDialog").open || event.ctrlKey || event.metaKey || event.altKey) return;
+        const tag = event.target.tagName;
+        if (["INPUT", "SELECT", "TEXTAREA", "BUTTON"].includes(tag)) return;
+        if (event.key === "ArrowLeft") { $("#prevQuestion")?.click(); return; }
+        if (event.key === "ArrowRight") { $("#nextQuestion")?.click(); return; }
+        if (/^[a-z]$/i.test(event.key)) {
+          const button = $(`[data-option="${event.key.toUpperCase()}"]`);
+          if (button && !button.disabled) button.click();
+        }
+      });
+
+      if (window.matchMedia) {
+        const query = window.matchMedia("(prefers-color-scheme: dark)");
+        const onSchemeChange = () => { if (state.theme === "auto") applyTheme(); };
+        if (query.addEventListener) query.addEventListener("change", onSchemeChange);
+      }
+    }
+
+    const explanationCount = QUESTIONS.filter(question => question.explanation).length;
+    const multipleCount = QUESTIONS.filter(question => question.type === "multiple").length;
+    $("#bankSummary").textContent = `已载入 ${QUESTIONS.length} 道题 · ${multipleCount ? `${multipleCount} 道多选` : "均为单选"} · ${explanationCount ? `${explanationCount} 道含解析` : "原题库未附解析"}`;
+    if (parsedBank.issues.length) {
+      $("#storageNotice").hidden = false;
+      $("#storageNotice").textContent = `题库解析提示：${parsedBank.issues.join("；")}`;
+    }
+
+    bindStaticEvents();
+    renderAll();
+  </script>
+</body>
+</html>
