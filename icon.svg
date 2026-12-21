@@ -1,0 +1,21 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="512" height="512" viewBox="0 0 512 512">
+  <defs>
+    <linearGradient id="bg" x1="70" y1="30" x2="440" y2="490" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#35B489"/>
+      <stop offset="0.55" stop-color="#177B5B"/>
+      <stop offset="1" stop-color="#0C5740"/>
+    </linearGradient>
+    <linearGradient id="paper" x1="130" y1="88" x2="376" y2="425" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#FFFFFF"/>
+      <stop offset="1" stop-color="#E5F6EF"/>
+    </linearGradient>
+  </defs>
+  <rect width="512" height="512" fill="url(#bg)"/>
+  <circle cx="452" cy="66" r="178" fill="#FFFFFF" opacity="0.08"/>
+  <circle cx="56" cy="470" r="170" fill="#001F15" opacity="0.12"/>
+  <rect x="105" y="74" width="302" height="364" rx="66" fill="url(#paper)"/>
+  <rect x="105" y="74" width="302" height="364" rx="66" fill="none" stroke="#FFFFFF" stroke-width="5" opacity="0.55"/>
+  <rect x="139" y="108" width="18" height="296" rx="9" fill="#77CBAE" opacity="0.62"/>
+  <text x="267" y="332" fill="#116C50" font-family="'Songti SC','STSong','SimSun',Georgia,serif" font-size="230" font-weight="800" text-anchor="middle">经</text>
+  <path d="M185 373 C235 351 312 351 356 373" fill="none" stroke="#8AD2B9" stroke-width="11" stroke-linecap="round" opacity="0.8"/>
+</svg>
