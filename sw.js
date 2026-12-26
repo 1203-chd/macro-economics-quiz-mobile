@@ -1,10 +1,11 @@
 /* 宏观经济学刷题室：iOS Safari 离线缓存 Service Worker */
 const CACHE_PREFIX = "macro-quiz-safari-";
-const CACHE_NAME = CACHE_PREFIX + "v1";
+const CACHE_NAME = CACHE_PREFIX + "v2";
 const SCOPE_URL = self.registration.scope;
 const assetUrls = [
   "",
   "index.html",
+  "desktop.html",
   "manifest.webmanifest",
   "icon.svg",
   "icon-180.png",
