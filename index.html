@@ -378,12 +378,19 @@
     .toast {
       position: fixed; left: 50%; bottom: 25px; z-index: 20;
       transform: translate(-50%, 20px); opacity: 0; pointer-events: none;
-      max-width: min(90vw, 520px); padding: 10px 16px; border-radius: 999px;
+      display: flex; align-items: center; justify-content: center; gap: 10px;
+      max-width: min(90vw, 560px); padding: 10px 16px; border-radius: 18px;
       color: #fff; background: #17251f; box-shadow: 0 10px 32px rgba(0,0,0,.24);
       font-size: 13px; font-weight: 650; text-align: center;
       transition: opacity .2s ease, transform .2s ease;
     }
-    .toast.show { opacity: 1; transform: translate(-50%, 0); }
+    .toast.show { opacity: 1; transform: translate(-50%, 0); pointer-events: auto; }
+    .toast-action {
+      flex: 0 0 auto; border: 0; border-radius: 999px; padding: 3px 9px;
+      color: inherit; background: color-mix(in srgb, currentColor 13%, transparent);
+      font: inherit; font-weight: 850; cursor: pointer;
+    }
+    .toast-action:hover { background: color-mix(in srgb, currentColor 22%, transparent); }
     html[data-theme="dark"] .toast { color: #17231e; background: #eaf3ef; }
 
     dialog {
@@ -538,8 +545,8 @@
         <button class="btn" id="themeToggle" type="button" title="切换深浅色模式">
           <span id="themeIcon" aria-hidden="true">☾</span><span class="action-label" id="themeLabel">深色模式</span>
         </button>
-        <button class="btn danger" id="resetBtn" type="button" title="重置全部进度">
-          <span aria-hidden="true">↺</span><span class="action-label">重置进度</span>
+        <button class="btn danger" id="resetBtn" type="button" title="一键清除全部做题数据，可在 8 秒内撤销">
+          <span aria-hidden="true">⌫</span><span class="action-label">一键清除做题数据</span>
         </button>
       </div>
     </header>
@@ -1509,13 +1516,81 @@ D. 充分就业、物价稳定、产业升级、国际收支平衡
       }
     }
 
-    function showToast(message) {
+    function showToast(message, actionLabel = "", action = null, duration = 2300) {
       const toast = $("#toast");
       if (!toast) return;
       clearTimeout(toastTimer);
-      toast.textContent = message;
+      const text = document.createElement("span");
+      text.textContent = message;
+      toast.replaceChildren(text);
+      if (actionLabel && typeof action === "function") {
+        const button = document.createElement("button");
+        button.className = "toast-action";
+        button.type = "button";
+        button.textContent = actionLabel;
+        button.addEventListener("click", () => {
+          clearTimeout(toastTimer);
+          toast.classList.remove("show");
+          action();
+        });
+        toast.appendChild(button);
+      }
       toast.classList.add("show");
-      toastTimer = setTimeout(() => toast.classList.remove("show"), 2300);
+      toastTimer = setTimeout(() => toast.classList.remove("show"), duration);
+    }
+
+    /**
+     * 一键清除所有做题数据，保留当前深浅色偏好。
+     * 清除后立即写入 localStorage，并在提示条中提供 8 秒撤销入口。
+     */
+    function clearPracticeData() {
+      const hasPracticeData =
+        Object.keys(state.answers).length > 0 ||
+        Object.keys(state.wrongBook).length > 0 ||
+        Object.keys(state.questionStats).length > 0 ||
+        Number(state.stats.totalAttempts) > 0 ||
+        Number(state.stats.sessionAttempts) > 0;
+      if (!hasPracticeData) {
+        showToast("当前没有需要清除的做题数据");
+        return;
+      }
+
+      const backup = JSON.parse(JSON.stringify({
+        view: state.view,
+        mode: state.mode,
+        current: state.current,
+        answers: state.answers,
+        wrongBook: state.wrongBook,
+        questionStats: state.questionStats,
+        stats: state.stats
+      }));
+
+      state.view = "practice";
+      state.mode = "sequence";
+      state.current = { sequence: 0, wrong: 0 };
+      state.answers = {};
+      state.wrongBook = {};
+      state.questionStats = {};
+      state.stats = { totalAttempts: 0, totalCorrect: 0, sessionAttempts: 0, sessionCorrect: 0 };
+      wrongSort = "count";
+      statsSort = "wrong";
+      resetPending();
+      saveState();
+      renderAll();
+
+      showToast("全部做题数据已清除", "撤销", () => {
+        state.view = backup.view;
+        state.mode = backup.mode;
+        state.current = backup.current;
+        state.answers = backup.answers;
+        state.wrongBook = backup.wrongBook;
+        state.questionStats = backup.questionStats;
+        state.stats = backup.stats;
+        setMobilePaletteOpen(false);
+        saveState();
+        renderAll();
+        showToast("已撤销，做题数据已恢复");
+      }, 8000);
     }
 
     function effectiveTheme() {
@@ -1948,7 +2023,10 @@ D. 充分就业、物价稳定、产业升级、国际收支平衡
       return `<section class="panel">
         <div class="content-head">
           <div><h2>学习统计</h2><p>正确率按每次提交计算；重做同一道题也会计入新的作答。</p></div>
-          <div class="content-tools"><button class="btn soft" id="newSessionBtn" type="button">开始新一轮（清零“本次”）</button></div>
+          <div class="content-tools">
+            <button class="btn soft" id="newSessionBtn" type="button">开始新一轮（清零“本次”）</button>
+            <button class="btn danger" id="factoryResetBtn" type="button">重置全部记录与设置</button>
+          </div>
         </div>
         <div class="content-body">
           <div class="stats-cards">
@@ -1985,6 +2063,11 @@ D. 充分就业、物价稳定、产业升级、国际收支平衡
         statsSort = event.target.value;
         renderMain();
       });
+      $("#factoryResetBtn")?.addEventListener("click", () => {
+        resetStage = 1;
+        drawResetDialog();
+        $("#resetDialog").showModal();
+      });
     }
 
     function renderMain() {
@@ -2013,8 +2096,8 @@ D. 充分就业、物价稳定、产业升级、国际收支平衡
       if (resetStage === 1) {
         dialog.innerHTML = `<div class="dialog-body">
           <div class="dialog-icon" aria-hidden="true">↺</div>
-          <h2 id="resetDialogTitle">重置全部进度？</h2>
-          <p>这会删除当前浏览器里此应用保存的所有学习记录：</p>
+          <h2 id="resetDialogTitle">重置全部记录与设置？</h2>
+          <p>这会删除当前浏览器里此应用保存的所有学习记录和偏好：</p>
           <ul><li>逐题作答结果与当前位置</li><li>本次、累计统计和各题错误次数</li><li>错题本及深浅色偏好</li></ul>
           <div class="dialog-actions"><button class="btn" type="button" data-reset="cancel">取消</button><button class="btn danger" type="button" data-reset="next">继续</button></div>
         </div>`;
@@ -2056,9 +2139,7 @@ D. 充分就业、物价稳定、产业升级、国际收支平衡
         applyTheme();
       });
       $("#resetBtn").addEventListener("click", () => {
-        resetStage = 1;
-        drawResetDialog();
-        $("#resetDialog").showModal();
+        clearPracticeData();
       });
       document.querySelectorAll("[data-nav]").forEach(button => {
         button.addEventListener("click", () => {
